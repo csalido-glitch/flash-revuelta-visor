@@ -669,6 +669,44 @@ td.wrap{white-space:normal}
 details summary{cursor:pointer}
 .acc-h{font-size:13.5px;margin:14px 0 6px;color:var(--ink)}
 .acc-mal td{background:color-mix(in srgb,var(--critical) 9%,transparent)}
+/* ===== V19.23 · folios, seguimiento, reasignaciones ===== */
+.al-nav{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
+.al-nav button{font:inherit;font-size:13px;border:1px solid var(--border);background:var(--surface);color:var(--ink-2);border-radius:10px;padding:7px 12px;cursor:pointer}
+.al-nav button.on{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:700}
+.al-nav .sp{flex:1}
+.al-nav .n{display:inline-block;min-width:18px;margin-left:4px;padding:0 5px;border-radius:9px;background:color-mix(in srgb,var(--critical) 16%,transparent);color:var(--critical);font-size:11.5px;font-weight:800;text-align:center}
+.al-nav button.on .n{background:rgba(255,255,255,.2);color:#fff}
+.fo{font-family:ui-monospace,Consolas,monospace;font-weight:800;font-size:12.5px;padding:1px 7px;border-radius:6px;background:var(--plane);border:1px solid var(--border);white-space:nowrap}
+.est{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.04em;padding:2px 8px;border-radius:999px;white-space:nowrap;background:color-mix(in srgb,var(--c) 15%,transparent);color:var(--c)}
+.fo-sug{margin-top:8px;padding:8px 10px;border-radius:8px;border:1.5px dashed var(--s7);background:color-mix(in srgb,var(--s7) 7%,transparent);font-size:13px}
+.fo-sug .et{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.08em;color:#fff;background:var(--s7);border-radius:5px;padding:1px 6px;margin-right:6px}
+.fo-hist{margin-top:8px;border-top:1px solid var(--grid);font-size:12.5px}
+.fo-hist>div{display:grid;grid-template-columns:118px 1fr;gap:8px;padding:5px 0;border-bottom:1px solid var(--grid)}
+.fo-hist .c{color:var(--muted);font-variant-numeric:tabular-nums}
+.fo-nota{display:flex;gap:6px;margin-top:8px;max-width:760px}.fo-nota input{flex:1}
+.fo-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.fo-bar input[type=search]{min-width:220px;flex:1;max-width:340px}
+table.fo-t tr.clic{cursor:pointer}table.fo-t tr.clic:hover td{background:var(--plane)}
+table.fo-t tr.abierto td{background:var(--plane)}
+.fo-det td{background:var(--plane);padding:4px 12px 12px !important}
+.re-card{border:1px solid var(--border);border-left:4px solid var(--warning);border-radius:10px;padding:12px 14px;margin-bottom:12px;background:var(--surface)}
+.re-card.autorizada{border-left-color:var(--s7)}.re-card.negada,.re-card.cancelada{border-left-color:var(--muted)}.re-card.revertida{border-left-color:var(--muted)}
+.re-pide{font-size:15px;margin:8px 0}
+.re-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px;margin-top:8px}
+.re-g>div{background:var(--plane);border-radius:8px;padding:8px 10px;font-size:13px}
+.re-g b.t{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.re-cambia{color:var(--ink)}.re-mas{color:var(--good);font-weight:800}.re-menos{color:var(--critical);font-weight:800}
+.btn[disabled].lock{opacity:.55;cursor:not-allowed}
+.re-forma{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-top:8px;padding:10px;border-radius:8px;background:var(--plane)}
+.re-forma .al-acc{grid-column:1/-1;margin-top:0}
+.re-fase{font-size:12.5px;margin-top:8px;padding:6px 10px;border-radius:8px;background:color-mix(in srgb,var(--s1) 9%,transparent);border:1px solid color-mix(in srgb,var(--s1) 35%,var(--border))}
+.ins h3{margin:18px 0 6px;font-size:15px}.ins table td{vertical-align:top;font-size:13px}
+.ins .tip{margin-top:10px;padding:8px 12px;border-radius:8px;background:color-mix(in srgb,var(--warning) 12%,transparent);border:1px solid color-mix(in srgb,var(--warning) 45%,var(--border));font-size:13px}
+.ins ol{margin:4px 0 0 18px;padding:0;font-size:13px}.ins ol li{margin:3px 0}
+.ins .ests{display:flex;gap:8px;flex-wrap:wrap;font-size:12.5px;align-items:center}
+#bCampana{position:relative}#bCampana .n{font-weight:800;margin-left:3px}
+#prueba{position:sticky;top:0;z-index:60;display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:7px 14px;background:repeating-linear-gradient(45deg,#fab219,#fab219 14px,#f6c54d 14px,#f6c54d 28px);color:#1a1a1a;font-size:13px;font-weight:700}
+#prueba select,#prueba button{font:inherit;font-size:12.5px;font-weight:600}
 </style>
 </head>
 <body data-palette="#2a78d6,#eb6834,#1baf7a,#eda100,#e87ba4">
@@ -698,6 +736,7 @@ details summary{cursor:pointer}
   </div>
 </div>
 
+<div id="prueba" class="oculto"></div>
 <header>
   <div class="hbar">
     <nav class="tabs" role="tablist">
@@ -712,6 +751,7 @@ details summary{cursor:pointer}
     </nav>
     <div class="spacer"></div>
     <div id="seal" class="seal"><span class="dot"></span><span id="sealTxt">Conectando…</span></div>
+    <button class="btn oculto" id="bCampana" title="Reasignaciones por autorizar">🔔<span class="n">0</span></button>
     <span class="usuario" id="uCorreo"></span>
     <button class="btn" id="bSalir" title="Cerrar sesión en este dispositivo">Salir</button>
     <button class="btn" id="tema" title="Cambiar entre claro y oscuro">Modo oscuro</button>
@@ -980,17 +1020,44 @@ details summary{cursor:pointer}
       <div class="al-kpis" id="alKpis"></div>
       <div id="alAvisos"></div>
     </div>
-    <div class="card">
+    <nav class="al-nav" id="alNav">
+      <button data-sec="seguimiento">📋 Seguimiento</button>
+      <button data-sec="lista">Alertas una por una<span class="n" id="nNavL">0</span></button>
+      <button data-sec="excluidos">Boletos excluidos<span class="n" id="nNavE" style="background:var(--plane);color:var(--ink-2)">0</span></button>
+      <button data-sec="reasig">↪ Reasignaciones<span class="n" id="nNavR">0</span></button>
+      <button data-sec="cuadre">Báscula vs Excel</button>
+      <span class="sp"></span>
+      <button data-sec="instr">📖 Instrucciones</button>
+    </nav>
+    <div class="card" data-sec="seguimiento">
+      <h2>📋 Seguimiento</h2>
+      <p class="sub">Cada alerta (AL), exclusión (EX) y reasignación (RE) con su folio permanente. Busca por folio o boleto; da clic en un renglón para ver su historial.</p>
+      <div id="foAviso"></div>
+      <div class="al-kpis" id="foKpis"></div>
+      <div class="fo-bar"><input type="search" id="foQ" placeholder="🔎 Buscar folio o boleto…" autocomplete="off">
+        <span class="al-chips" id="foChips" style="display:inline-flex;gap:6px;flex-wrap:wrap"></span>
+        <select id="foMes"></select></div>
+      <div class="tabla-caja"><table class="fo-t"><thead><tr><th>Folio</th><th>Fecha</th><th class="num">Boleto</th><th>Tipo</th><th>Procedencia</th><th class="num">t</th><th>Estado</th><th>Último movimiento</th></tr></thead><tbody id="foTabla"></tbody></table></div>
+    </div>
+    <div class="card" data-sec="reasig">
+      <h2>↪ Reasignaciones</h2>
+      <p class="sub">Solicitudes para contar un boleto en otra procedencia <b>sin tocar Revuelta</b>. Solo se aplican con autorización (casilla «Autoriza reasignación»: Ana Olivas o Juan Carlos Graciano). Quien solicita no puede autorizar.</p>
+      <div id="reLista"></div>
+      <h3 style="margin:16px 0 6px;font-size:15px">Todas las reasignaciones</h3>
+      <div class="tabla-caja"><table><thead><tr><th>Folio</th><th>Fecha</th><th class="num">Boleto</th><th>De → A</th><th class="num">t</th><th>Solicitó</th><th>Decidió</th><th>Estado</th><th></th></tr></thead><tbody id="reTabla"></tbody></table></div>
+    </div>
+    <div class="card ins" data-sec="instr" id="insCard"></div>
+    <div class="card" data-sec="cuadre">
       <h2>Por Excel</h2>
       <div class="tabla-caja"><table><thead><tr><th>Excel</th><th>Procedencia en báscula</th><th class="num">Viajes Excel</th><th class="num">Cuadran</th><th class="num">t Excel</th><th class="num">t Báscula</th><th class="num">Diferencia (t)</th><th>Filas con alerta</th><th>Estado</th></tr></thead><tbody id="alTabla"></tbody></table></div>
       <p class="nota" style="margin-top:8px">Diferencia = báscula − Excel, en las fechas que el Excel ya tiene capturadas. Vinatita I y II se comparan juntas.</p>
     </div>
-    <div class="card">
+    <div class="card" data-sec="lista">
       <h2>Alertas una por una</h2>
       <div class="al-chips" id="alChips"></div>
       <div id="alLista"></div>
     </div>
-    <div class="card" id="exCard">
+    <div class="card" id="exCard" data-sec="excluidos">
       <h2>Boletos excluidos del Flash</h2>
       <p class="sub">Siguen en Revuelta y en la base de datos, pero no cuentan en Hoy, Histórico, Campañas ni Alertas. El agente recalcula ese día en su siguiente vuelta (máximo 3 minutos). La bitácora no se puede borrar.</p>
       <div id="exForma" class="oculto">
@@ -1010,7 +1077,7 @@ details summary{cursor:pointer}
     <div class="card">
       <h2>Usuarios autorizados</h2>
       <p class="sub">Solo entran los correos de esta lista. Quitar a alguien le cierra el acceso al instante.</p>
-      <div class="tabla-caja"><table><thead><tr><th>Correo</th><th>Consulta</th><th>Gestiona usuarios</th><th>Gestiona campañas</th><th>Alertas</th><th>Excluir boletos</th><th>Alta</th><th></th></tr></thead><tbody id="usLista"></tbody></table></div>
+      <div class="tabla-caja"><table><thead><tr><th>Correo</th><th>Consulta</th><th>Gestiona usuarios</th><th>Gestiona campañas</th><th>Alertas</th><th>Justificar</th><th>Excluir boletos</th><th>Solicita reasignación</th><th>Autoriza reasignación</th><th>Ve reasignaciones (solo lectura)</th><th>Alta</th><th></th></tr></thead><tbody id="usLista"></tbody></table></div>
     </div>
     <div class="card">
       <h2>Agregar usuario</h2>
@@ -1021,7 +1088,11 @@ details summary{cursor:pointer}
           <label style="display:flex;gap:8px;align-items:center;font-size:13px;margin-top:6px"><input type="checkbox" id="usU"> Gestiona usuarios</label>
           <label style="display:flex;gap:8px;align-items:center;font-size:13px;margin-top:6px"><input type="checkbox" id="usC"> Gestiona campañas</label>
           <label style="display:flex;gap:8px;align-items:center;font-size:13px;margin-top:6px"><input type="checkbox" id="usA"> Alertas</label>
-          <label style="display:flex;gap:8px;align-items:center;font-size:13px;margin-top:6px"><input type="checkbox" id="usX"> Excluir boletos</label></div>
+          <label style="display:flex;gap:8px;align-items:center;font-size:13px;margin-top:6px"><input type="checkbox" id="usX"> Excluir boletos</label>
+          <label style="display:flex;gap:8px;align-items:center;font-size:13px;margin-top:6px"><input type="checkbox" id="usJ"> Justificar alertas</label>
+          <label style="display:flex;gap:8px;align-items:center;font-size:13px;margin-top:6px"><input type="checkbox" id="usRS"> Solicita reasignación</label>
+          <label style="display:flex;gap:8px;align-items:center;font-size:13px;margin-top:6px"><input type="checkbox" id="usRA"> Autoriza reasignación</label>
+          <label style="display:flex;gap:8px;align-items:center;font-size:13px;margin-top:6px"><input type="checkbox" id="usRV"> Ve reasignaciones (solo lectura)</label></div>
         <div><button class="btn pri" id="usAgregar">Agregar</button></div>
       </div>
       <div class="nota" id="usMsg"></div>
@@ -1048,7 +1119,7 @@ details summary{cursor:pointer}
   <p class="pie">
     Minera Río Tinto · el dato viene directo de la báscula, sin captura manual, salvo los viajes marcados <b>Excel</b> (2025, Revuelta caído).<br>
     <span id="pieSalud">—</span>
-    <span class="sello">Báscula Cieneguita · Urique, Chihuahua (V19.22 · 17-nov-2026)</span>
+    <span class="sello">Báscula Cieneguita · Urique, Chihuahua (V19.23 · 11-dic-2026)</span>
   </p>
 </div>
 
@@ -1260,12 +1331,14 @@ async function despuesDeEntrar(){
     sesionBorrar(); AUTH.refresh = null; AUTH.idToken = null;
     return mostrarLogin("Tu correo no está en la lista de autorizados. Pide acceso a César Salido o a JC.", "bad");
   }
-  AUTH.perm = perm;
+  AUTH.perm = perm; AUTH.permReal = Object.assign({}, perm); AUTH.emailReal = AUTH.email;
+  if(PRUEBA) pintarPrueba();
   $("#login").classList.add("oculto"); document.body.classList.remove("con-login");
   $("#uCorreo").textContent = AUTH.email;
   $$('.tab[data-t="campanas"]').forEach(b => b.classList.toggle("oculto", !perm.gestiona_campanas));
   $$('.tab[data-t="usuarios"]').forEach(b => b.classList.toggle("oculto", !perm.gestiona_usuarios));
   $$('.tab[data-t="alertas"]').forEach(b => b.classList.toggle("oculto", !perm.alertas));
+  $("#bCampana").classList.toggle("oculto", !(perm.alertas && (perm.autoriza_reasig || perm.ve_reasig)));
   registrarAcceso(true);
   arrancar();
 }
@@ -1276,14 +1349,25 @@ async function traer(ruta, extra){
     const t = await token();
     const q = [t ? "auth="+encodeURIComponent(t) : "", extra||""].filter(Boolean).join("&");
     const r = await fetch(DB+encodeURI(ruta)+".json"+(q ? "?"+q : ""), {cache:"no-store"});
-    if(!r.ok) return null;
+    if(!r.ok) return PRUEBA ? sbAplicar(ruta, null) : null;
     const txt = await r.text(); BAJADO.bytes += txt.length;   // V19.16: cuanto baja esta pantalla
-    return JSON.parse(txt);
-  }catch(e){ return null; }
+    return PRUEBA ? sbAplicar(ruta, JSON.parse(txt)) : JSON.parse(txt);
+  }catch(e){ return PRUEBA ? sbAplicar(ruta, null) : null; }
+}
+/* V19.23: como traer, pero dice si Firebase negó la lectura (reglas sin publicar). */
+async function traerS(ruta){
+  try{
+    const t = await token();
+    const r = await fetch(DB+encodeURI(ruta)+".json"+(t ? "?auth="+encodeURIComponent(t) : ""), {cache:"no-store"});
+    if(!r.ok) return PRUEBA ? {ok:true, data:sbAplicar(ruta, null)} : {ok:false, status:r.status, data:null};
+    const txt = await r.text(); BAJADO.bytes += txt.length;
+    return {ok:true, data: PRUEBA ? sbAplicar(ruta, JSON.parse(txt)) : JSON.parse(txt)};
+  }catch(e){ return {ok:false, status:0, data:null}; }
 }
 const BAJADO = { bytes:0, desde:Date.now() };
 /* Escritura (solo campanas y usuarios). Si las reglas lo niegan, se dice. */
 async function fb(metodo, ruta, cuerpo){
+  if(PRUEBA) return sbEscribir(metodo, ruta, cuerpo);      // V19.23: en prueba NADA va a Firebase
   const t = await token();
   if(!t) throw new Error("La sesión venció; vuelve a entrar.");
   const r = await fetch(DB+encodeURI(ruta)+".json?auth="+encodeURIComponent(t), {method:metodo,
@@ -1773,18 +1857,22 @@ async function cargarUsuarios(){
     const soyGC = !!(AUTH.perm && AUTH.perm.gestiona_campanas), protegido = u.gestiona_campanas && !soyGC;
     /* V19.14: igual con «Excluir boletos»: solo quien lo tiene lo da o lo quita. */
     const soyEX = !!(AUTH.perm && AUTH.perm.excluir), protegidoX = u.excluir && !soyEX;
-    const caja = (campo) => `<input type="checkbox" data-k="${esc(k)}" data-c="${campo}" ${u[campo] ? "checked" : ""} ${(yo || protegido || protegidoX || (campo==="gestiona_campanas" && !soyGC) || (campo==="excluir" && !soyEX)) ? "disabled" : ""}>`;
+    /* V19.23: «Autoriza reasignación» solo lo da o lo quita quien ya lo tiene (Ana / JC). */
+    const soyAR = !!(AUTH.perm && AUTH.perm.autoriza_reasig), protegidoR = u.autoriza_reasig && !soyAR;
+    const val = c => c==="justificar" ? (u.justificar===true || (u.justificar===undefined && u.excluir===true)) : !!u[c];
+    const caja = (campo) => `<input type="checkbox" data-k="${esc(k)}" data-c="${campo}" ${val(campo) ? "checked" : ""} ${(yo || protegido || protegidoX || protegidoR || (campo==="gestiona_campanas" && !soyGC) || (campo==="excluir" && !soyEX) || (campo==="autoriza_reasig" && !soyAR)) ? "disabled" : ""}${campo==="autoriza_reasig" && !soyAR ? ' title="Solo quien autoriza puede dar o quitar esta casilla"' : ""}>`;
     return `<tr><td>${esc(u.correo)}${yo ? ' <span class="nota">(tú)</span>' : ""}</td><td>Sí</td>
-      <td>${caja("gestiona_usuarios")}</td><td>${caja("gestiona_campanas")}</td><td>${caja("alertas")}</td><td>${caja("excluir")}</td>
-      <td class="nota">${esc(u.alta||"")}</td><td>${(yo || protegido || protegidoX) ? "" : `<button class="btn" data-quitar="${esc(k)}">Quitar</button>`}</td></tr>`;
+      <td>${caja("gestiona_usuarios")}</td><td>${caja("gestiona_campanas")}</td><td>${caja("alertas")}</td><td>${caja("justificar")}</td><td>${caja("excluir")}</td>
+      <td>${caja("solicita_reasig")}</td><td>${caja("autoriza_reasig")}</td><td>${caja("ve_reasig")}</td>
+      <td class="nota">${esc(u.alta||"")}</td><td>${(yo || protegido || protegidoX || protegidoR) ? "" : `<button class="btn" data-quitar="${esc(k)}">Quitar</button>`}</td></tr>`;
   });
-  $("#usLista").innerHTML = filas.join("") || '<tr><td colspan="8">Sin usuarios.</td></tr>';
+  $("#usLista").innerHTML = filas.join("") || '<tr><td colspan="12">Sin usuarios.</td></tr>';
   cargarAccesos(lista);
   $$("#usLista input[type=checkbox]").forEach(c => c.addEventListener("change", async () => {
     const k = c.dataset.k, cambios = {};
     cambios[`autorizados/${k}/${c.dataset.c}`] = c.checked;
     cambios[`autorizados_historial/${idHist()}`] = {cuando:ahoraISO(), quien:AUTH.email,
-      que:`${lista[k].correo}: ${({gestiona_usuarios:"gestiona usuarios", gestiona_campanas:"gestiona campañas", alertas:"alertas", excluir:"excluir boletos"})[c.dataset.c] || c.dataset.c} = ${c.checked ? "sí" : "no"}`};
+      que:`${lista[k].correo}: ${({gestiona_usuarios:"gestiona usuarios", gestiona_campanas:"gestiona campañas", alertas:"alertas", excluir:"excluir boletos", justificar:"justificar alertas", solicita_reasig:"solicita reasignación", autoriza_reasig:"autoriza reasignación", ve_reasig:"ve reasignaciones (solo lectura)"})[c.dataset.c] || c.dataset.c} = ${c.checked ? "sí" : "no"}`};
     try{ await fb("PATCH", "/", cambios); await cargarUsuarios(); }catch(e){ $("#usMsg").textContent = e.message; $("#usMsg").className = "nota bad"; }
   }));
   $$("#usLista [data-quitar]").forEach(b => b.addEventListener("click", async () => {
@@ -1796,6 +1884,7 @@ async function cargarUsuarios(){
   const h = Object.values(hist).sort((a,b) => String(b.cuando).localeCompare(String(a.cuando)));
   $("#usC").disabled = !(AUTH.perm && AUTH.perm.gestiona_campanas);
   $("#usX").disabled = !(AUTH.perm && AUTH.perm.excluir);
+  $("#usRA").disabled = !(AUTH.perm && AUTH.perm.autoriza_reasig);
   $("#usLog").innerHTML = h.map(x => `<div><span class="nota">${esc(fechaCorta2(new Date(x.cuando)))} ${hhmm(x.cuando)} · ${esc(x.quien)}</span><br>${esc(x.que)}</div>`).join("") || '<div class="nota">Sin cambios todavía.</div>';
 }
 $("#usAgregar").addEventListener("click", async () => {
@@ -1803,10 +1892,12 @@ $("#usAgregar").addEventListener("click", async () => {
   if(!correoValido(e)){ m.textContent = "Solo correos "+DOMINIO; m.className = "nota bad"; return; }
   const k = llaveCorreo(e), cambios = {};
   cambios[`autorizados/${k}`] = {correo:e, consulta:true, gestiona_usuarios:$("#usU").checked, gestiona_campanas:$("#usC").checked,
-                                 alertas:$("#usA").checked, excluir:$("#usX").checked, alta:fechaCorta2(new Date()), alta_por:AUTH.email};
+                                 alertas:$("#usA").checked, excluir:$("#usX").checked, justificar:$("#usJ").checked,
+                                 solicita_reasig:$("#usRS").checked, autoriza_reasig:$("#usRA").checked, ve_reasig:$("#usRV").checked, alta:fechaCorta2(new Date()), alta_por:AUTH.email};
   cambios[`autorizados_historial/${idHist()}`] = {cuando:ahoraISO(), quien:AUTH.email, que:`${e}: agregado`};
   try{ await fb("PATCH", "/", cambios); m.textContent = "Agregado. Avísale que entre con «Es mi primera vez»."; m.className = "nota ok";
-       $("#usCorreo").value = ""; $("#usU").checked = false; $("#usC").checked = false; $("#usA").checked = false; $("#usX").checked = false; await cargarUsuarios(); }
+       $("#usCorreo").value = ""; $("#usU").checked = false; $("#usC").checked = false; $("#usA").checked = false; $("#usX").checked = false;
+       ["#usJ","#usRS","#usRA","#usRV"].forEach(x => $(x).checked = false); await cargarUsuarios(); }
   catch(err){ m.textContent = err.message; m.className = "nota bad"; }
 });
 
@@ -2048,7 +2139,7 @@ $("#cdProc").addEventListener("change", pintarCdet);
 $$(".tab").forEach(b => b.addEventListener("click", ()=>{
   $$(".tab").forEach(x => x.setAttribute("aria-selected", x===b ? "true":"false"));
   ["hoy","patio","historico","cdet","detalle","campanas","alertas","usuarios"].forEach(t => $("#p-"+t).classList.toggle("oculto", t!==b.dataset.t));
-  if(b.dataset.t==="alertas") cargarAlertas(true);
+  if(b.dataset.t==="alertas"){ foNav(); cargarAlertas(true); cargarFolios(); }
   if(b.dataset.t==="cdet") pintarCdet();
   if(b.dataset.t==="campanas") cargarCampanas();
   if(b.dataset.t==="usuarios") cargarUsuarios();
@@ -3477,7 +3568,7 @@ async function cargarAlertas(forzar){
 }
 function alPendientes(){
   const l = (AL.datos && AL.datos.lista) || {};
-  return Object.keys(l).filter(k => !AL.rev[k]);
+  return Object.keys(l).filter(k => !AL.rev[k] && !(typeof foReasignada==="function" && foReasignada(k)));
 }
 function alBadge(){
   const n = alPendientes().length, b = $("#bAlertas");
@@ -3556,6 +3647,8 @@ function pintarAlertas(){
   $$("#alLista [data-desrev]").forEach(b => b.addEventListener("click", () => alDesmarcar(b.dataset.desrev)));
   if(AL.abrir){ const f = document.querySelector(`#alLista [data-jform="${CSS.escape(AL.abrir)}"]`); if(f) alFormaJust(f, AL.abrir); }
   $$("#alLista [data-ver]").forEach(b => b.addEventListener("click", () => alVerDetalle(b.dataset.ver, b.dataset.fecha)));
+  foEnlazar($("#alLista"));
+  foDespues();
 }
 function alTarjeta(k, a){
   const x = a.excel, b = a.bascula, dif = new Set(a.dif||[]);
@@ -3574,7 +3667,7 @@ function alTarjeta(k, a){
   const der = b
     ? `Boleto <b>${b.boleto}</b> · ${esc(b.chofer||"—")}${b.placas?" · "+esc(b.placas):""}<br>${m("procedencia",esc(b.procedencia||b.grupo||"—"))}${b.producto?" · "+m("producto",esc(b.producto)):""}<br>${alFecha(b.fecha)}${alHora(b.entrada)} · ${m("bruto",kgF(b.bruto))} − ${m("tara",kgF(b.tara))} = ${m("neto",kgF(b.neto))} kg${alTP(b, dif)}${o ? alXls(x, a.tipo==="duplicado") : ""}`
     : "No hay boleto que cuadre";
-  const r = AL.rev[k], puede = !!(AUTH.perm && AUTH.perm.excluir);
+  const r = AL.rev[k], puede = puedeJust() && a.tipo !== "procedencia";   // V19.23: procedencia se corrige o se reasigna, no se justifica
   const acc = r
     ? (puede ? `<button class="btn" data-desrev="${esc(k)}">↺ Quitar justificación</button>` : "")
       + `<span class="nota">Justificada por ${esc(r.por||"")} · ${alFecha(r.cuando)}${alHora(r.cuando)} · <b>${esc(r.motivo||"")}</b> · «${esc(r.comentario||"")}»</span>`
@@ -3582,15 +3675,16 @@ function alTarjeta(k, a){
       + (puede ? `<button class="btn" data-rev="${esc(k)}">Justificar…</button>` : "")
       + `<span class="nota">${a.tipo==="duplicado"||a.tipo==="tarja" ? "Se quita al excluir el boleto que sobra." : a.tipo==="producto" ? "Se quita sola al corregir el producto en Revuelta o el Excel (máx. 5 min)." : "Se quita sola al corregir el Excel (máx. 5 min)."}</span>`;
   const fix = !r && a.corregir && a.corregir.length ? `<div class="al-fix">✏ <b>Corregir en el Excel ${esc(sinXlsx((x||{}).archivo))}:</b> ${a.corregir.map(esc).join(" · ")} <span class="nota">(manda la báscula)</span></div>` : "";
-  return `<div class="al-card t-${esc(a.tipo)}${r?" rev":""}">
-    <div class="al-h"><span class="al-tipo">${esc(AL_TIPOS[a.tipo]||a.tipo)}</span>${fila}<span class="al-donde">${donde} · ${esc(a.familia||"")}</span>${r?"":alEdad(a)}</div>
+  return `<div class="al-card t-${esc(a.tipo)}${r?" rev":""}" id="al-${esc(k)}">
+    <div class="al-h">${foEtiquetaAL(k)}<span class="al-tipo">${esc(AL_TIPOS[a.tipo]||a.tipo)}</span>${fila}<span class="al-donde">${donde} · ${esc(a.familia||"")}</span>${r?"":alEdad(a)}</div>
     <div class="al-cmp"><div class="al-lado"><b class="t">${izqT}</b>${izq}</div><div class="al-lado"><b class="t">Báscula${o?(a.tipo==="tarja"?" · misma tarja":" · posible duplicado"):""}</b>${der}</div></div>
     ${a.pista && !fix ? `<div class="al-pista">💡 ${esc(a.pista)}</div>` : ""}${fix}
     ${a.sugerencia && !r ? `<div class="al-sug">👉 Sugerencia: <b>excluir el ${esc(a.sugerencia.excluir)}</b> y conservar el ${esc(a.sugerencia.conservar)}, porque ${esc((a.sugerencia.por||[]).join(", "))}.</div>` : ""}
     ${(a.tipo==="duplicado" || a.tipo==="tarja") && a.boleto && AUTH.perm && AUTH.perm.excluir && !EXC.lista[a.boleto]
       ? `<div class="nota" style="margin-top:6px">Si no fue un viaje real, escribe el <b>${a.boleto}</b> en «Boletos excluidos del Flash», abajo.</div>` : ""}
     ${a.boleto && EXC.lista[a.boleto] ? `<div class="nota" style="margin-top:6px"><span class="tag exc">Excluido</span> ${esc(txtExcl({boleto:a.boleto}))}. La alerta se va en la siguiente revisión.</div>` : ""}
-    <div class="al-acc">${acc}</div>${AL.abrir===k && !r ? `<div class="al-just" data-jform="${esc(k)}"></div>` : ""}</div>`;
+    ${foSugerencia(k, a)}
+    <div class="al-acc">${acc}${foBotonesAL(k)}</div>${AL.abrir===k && !r ? `<div class="al-just" data-jform="${esc(k)}"></div>` : ""}${foPanelAL(k)}</div>`;
 }
 /* V19.18: justificar = para lo que NO se corrige en el Excel. Motivo + comentario, con bitácora. */
 function alFormaJust(el, k){
@@ -3658,14 +3752,14 @@ async function cargarExcluidos(){
   const [l, b] = await Promise.all([traer("/excluidos"), traer("/excluidos_bitacora")]);
   if(l === null && b === null && EXC.cargado) return;     // sin red: se queda lo que habia
   EXC.lista = l || {}; EXC.bit = b || {}; EXC.cargado = true;
-  pintarExcluidos();
+  pintarExcluidos(); foDespues();
 }
 function pintarExcluidos(){
   const puede = !!(AUTH.perm && AUTH.perm.excluir);
   $("#exForma").classList.toggle("oculto", !puede);
   const ks = Object.keys(EXC.lista).sort((a,b)=>String((EXC.lista[b]||{}).cuando).localeCompare(String((EXC.lista[a]||{}).cuando)));
   $("#exLista").innerHTML = ks.map(k => { const e = EXC.lista[k]||{};
-    return `<tr><td class="num"><b>${esc(k)}</b></td><td>${e.fecha?alFecha(e.fecha):"—"}</td><td>${esc(e.procedencia||"—")}</td>
+    return `<tr><td class="num">${FO.ex[k] ? `<span class="fo">${esc(FO.ex[k].folio)}</span><br>` : ""}<b>${esc(k)}</b></td><td>${e.fecha?alFecha(e.fecha):"—"}</td><td>${esc(e.procedencia||"—")}</td>
       <td class="num">${kgF(e.neto)}</td><td>${esc(e.motivo||"")}</td><td>${esc(e.comentario||"")}</td>
       <td class="nota" title="${esc(e.por||"")}">${esc(String(e.por||"").split("@")[0])}<br>${e.cuando?alFecha(e.cuando)+alHora(e.cuando):""}</td>
       <td>${puede?`<button class="btn" data-restaurar="${esc(k)}">↺ Restaurar</button>`:""}</td></tr>`; }).join("")
@@ -3774,6 +3868,542 @@ function alVerDetalle(boleto, fecha){
   window.scrollTo({top:0, behavior:"smooth"});
 }
 
+/* ===================================================================
+   V19.23 · FOLIOS, SEGUIMIENTO, REASIGNACIONES E INSTRUCCIONES
+   - Folio permanente: AL (alerta), EX (exclusion), RE (reasignacion).
+     Lo pone el visor la primera vez que ve el caso; el agente no cambia.
+     /folios/{AL|EX}/{llave}  = foto del caso + folio (no se borra)
+     /folios_contador/{AL-26} = ultimo numero usado
+     /folios_usados/{AL-26}/{n} = a quien se le dio (evita repetidos)
+     /folios_bitacora/{id}    = notas de seguimiento (no se borra)
+   - Reasignacion: SUGERENCIA (alerta «Procedencia distinta») ->
+     «Solicitar autorizacion» (casilla solicita_reasig) -> Autorizar /
+     Negar / Revertir (casilla autoriza_reasig; quien solicita no
+     autoriza). /reasignaciones/{RE-26-0001} + /reasignaciones_bitacora.
+     Revuelta no se toca. El ajuste de toneladas lo aplica el agente 5.3.
+   - Modo prueba (prueba.html o ?prueba=1): lee lo real, pero todo lo que
+     se «guarda» se queda en este navegador. Nada va a Firebase.
+   =================================================================== */
+const FO = { al:{}, ex:{}, bit:{}, re:{}, rebit:{}, ok:null, status:0, sec:"seguimiento", q:"", f:"todos", mes:"",
+             abre:null, ocupado:false, cargado:false, reForma:null };
+const FO_RE_FASE2 = true;   // true = el agente aun no aplica la reasignacion (se dice en pantalla)
+const P = k => !!(AUTH.perm && AUTH.perm[k]);
+function puedeJust(){ const p = AUTH.perm || {}; return p.justificar === true || (p.justificar === undefined && p.excluir === true); }
+const quien = e => esc(String(e||"").split("@")[0] || "—");
+const anio2 = () => String(new Date().getFullYear()).slice(2);
+const foNum = (serie, n) => serie + "-" + String(n).padStart(4, "0");
+const ESTADOS = {
+  abierta:       ["ABIERTA",        "var(--critical)", "falta corregir"],
+  por_autorizar: ["POR AUTORIZAR",  "var(--s4)",       "reasignación solicitada"],
+  reasignada:    ["REASIGNADA",     "var(--s7)",       "reasignación autorizada"],
+  autorizada:    ["AUTORIZADA",     "var(--s7)",       ""],
+  negada:        ["NEGADA",         "var(--muted)",    ""],
+  revertida:     ["REVERTIDA",      "var(--muted)",    ""],
+  cancelada:     ["CANCELADA",      "var(--muted)",    ""],
+  justificada:   ["JUSTIFICADA",    "var(--ink-2)",    "viaje real sin flete"],
+  excluida:      ["EXCLUIDA",       "var(--ink-2)",    "no cuenta (duplicado, 0 kg, prueba)"],
+  restaurada:    ["RESTAURADA",     "var(--good)",     "volvió a contar"],
+  cerrada:       ["CERRADA SOLA",   "var(--good)",     "se corrigió el Excel"]
+};
+const estTag = e => { const x = ESTADOS[e] || [String(e||"—").toUpperCase(), "var(--muted)"]; return `<span class="est" style="--c:${x[1]}">${x[0]}</span>`; };
+
+/* ---------------- modo prueba: caja de arena en este navegador ---------------- */
+var PRUEBA = /prueba/i.test(location.pathname.split("/").pop()) || new URLSearchParams(location.search).has("prueba");
+const SB_K = "flash-prueba-v1";
+function sbLeer(){ try{ return JSON.parse(localStorage.getItem(SB_K) || "[]"); }catch(e){ return []; } }
+function sbGuardar(ops){ try{ localStorage.setItem(SB_K, JSON.stringify(ops)); }catch(e){} }
+const sbLimpia = r => String(r||"").replace(/^\/+|\/+$/g, "");
+function sbPoner(obj, partes, v){
+  if(!partes.length) return v;
+  const o = (obj && typeof obj === "object") ? Object.assign({}, obj) : {};
+  const k = partes[0], h = sbPoner(o[k], partes.slice(1), v);
+  if(h === null || h === undefined) delete o[k]; else o[k] = h;
+  return Object.keys(o).length ? o : null;
+}
+function sbAplicar(ruta, data){
+  const r = sbLimpia(ruta); let d = data === undefined ? null : JSON.parse(JSON.stringify(data));
+  sbLeer().forEach(([p, v]) => {
+    if(r === "" || p === r || p.startsWith(r + "/")){
+      const sub = r === "" ? p : p.slice(r.length).replace(/^\//, "");
+      d = sub ? sbPoner(d, sub.split("/"), v) : v;
+    } else if(r.startsWith(p + "/")){
+      let x = v; r.slice(p.length + 1).split("/").forEach(k => { x = (x && typeof x === "object") ? x[k] : undefined; });
+      d = x === undefined ? null : JSON.parse(JSON.stringify(x));
+    }
+  });
+  return d;
+}
+function sbEscribir(metodo, ruta, cuerpo){
+  const r = sbLimpia(ruta), ops = sbLeer(), une = (a, b) => [a, b].filter(Boolean).join("/");
+  if(metodo === "PATCH") Object.keys(cuerpo || {}).forEach(k => ops.push([une(r, sbLimpia(k)), cuerpo[k]]));
+  else if(metodo === "PUT") ops.push([r, cuerpo]);
+  else if(metodo === "DELETE") ops.push([r, null]);
+  else if(metodo === "POST"){ const id = "p" + Date.now() + Math.random().toString(36).slice(2,5); ops.push([une(r, id), cuerpo]); sbGuardar(ops); return Promise.resolve({name:id}); }
+  sbGuardar(ops); return Promise.resolve(cuerpo === undefined ? null : cuerpo);
+}
+const SIM = {
+  yo:        {t:"Yo (mis permisos reales)"},
+  bascula:   {t:"Operador de báscula (solicita)", correo:"operador.prueba@mrtcorporativo.mx", perm:{alertas:true, justificar:true, excluir:true, solicita_reasig:true}},
+  autoriza:  {t:"Quien autoriza (como Ana / JC)", correo:"autoriza.prueba@mrtcorporativo.mx", perm:{alertas:true, justificar:false, autoriza_reasig:true}},
+  observa:   {t:"Observador (como César: ve, no decide)", correo:null, perm:{alertas:true, justificar:true, excluir:true, ve_reasig:true, gestiona_usuarios:true}}
+};
+function pintarPrueba(){
+  const n = sbLeer().length, el = $("#prueba");
+  el.classList.remove("oculto");
+  el.innerHTML = `🧪 MODO PRUEBA · lee los datos reales, pero lo que guardes se queda solo en este navegador (nada va a Firebase).
+    <span>Probar como: <select id="pbComo">${Object.keys(SIM).map(k => `<option value="${k}"${(AUTH.sim||"yo")===k?" selected":""}>${SIM[k].t}</option>`).join("")}</select></span>
+    <span>${n} cambio${n===1?"":"s"} de prueba</span> <button id="pbBorrar">Borrar pruebas</button>`;
+  $("#pbComo").addEventListener("change", e => {
+    const k = e.target.value, x = SIM[k]; AUTH.sim = k;
+    AUTH.perm = k === "yo" ? Object.assign({}, AUTH.permReal) : Object.assign({consulta:true}, AUTH.permReal, {justificar:false, excluir:false, solicita_reasig:false, autoriza_reasig:false, ve_reasig:false}, x.perm);
+    AUTH.email = x.correo || AUTH.emailReal;
+    $("#uCorreo").textContent = AUTH.email + (k === "yo" ? "" : " (simulado)");
+    $("#bCampana").classList.toggle("oculto", !(P("alertas") && (P("autoriza_reasig") || P("ve_reasig"))));
+    AL.abrir = null; FO.reForma = null; pintarAlertas(); pintarExcluidos(); foPintarTodo();
+  });
+  $("#pbBorrar").addEventListener("click", () => { if(!confirm("¿Borrar todos los cambios de prueba de este navegador?")) return;
+    sbGuardar([]); location.reload(); });
+}
+
+/* ---------------- carga ---------------- */
+async function cargarFolios(){
+  if(!P("alertas")) return;
+  const [f, b, r, rb] = await Promise.all([traerS("/folios"), traer("/folios_bitacora"), traerS("/reasignaciones"), traer("/reasignaciones_bitacora")]);
+  FO.ok = f.ok; FO.status = f.status || 0;
+  if(f.ok){ FO.al = (f.data||{}).AL || {}; FO.ex = (f.data||{}).EX || {}; }
+  FO.bit = b || FO.bit || {};
+  if(r.ok) FO.re = r.data || {};
+  FO.rebit = rb || FO.rebit || {};
+  FO.cargado = true;
+  foPintarTodo();
+  foDespues();
+}
+function foPintarTodo(){
+  if(!FO.cargado) return;
+  foCampana(); foNav();
+  if(!$("#p-alertas").classList.contains("oculto")){ foSeguimiento(); foReasig(); foInstr(); }
+  if(AL.datos) alBadge();
+}
+
+/* ---------------- consultas sobre los datos ---------------- */
+const foLista = () => (AL.datos && AL.datos.lista) || {};
+const reOrden = () => Object.keys(FO.re).sort((a,b) => (FO.re[b].n||0) - (FO.re[a].n||0)).map(k => FO.re[k]);
+const reDeAlerta = k => reOrden().find(r => r.alerta === k) || null;
+const reActiva = bol => reOrden().find(r => String(r.boleto) === String(bol) && (r.estado === "por_autorizar" || r.estado === "autorizada")) || null;
+function foReasignada(k){ const r = reDeAlerta(k); return !!(r && r.estado === "autorizada"); }
+function estadoAL(k){
+  const a = foLista()[k], f = FO.al[k] || {}, re = reDeAlerta(k), bol = (a || f).boleto;
+  if(re && re.estado === "por_autorizar") return "por_autorizar";
+  if(re && re.estado === "autorizada") return "reasignada";
+  if(bol && EXC.lista[bol]) return "excluida";
+  if(a) return AL.rev[k] ? "justificada" : "abierta";
+  if(f.cerrada) return "cerrada";
+  if(!AL.datos || !(AL.datos.estado||{}).revisado || (AL.datos.estado||{}).recortadas) return "abierta";   // no se sabe todavia
+  return "cerrada";
+}
+const estadoEX = b => EXC.lista[b] ? "excluida" : "restaurada";
+function foDeAlerta(k){ return FO.al[k] ? FO.al[k].folio : null; }
+
+/* Historial de un caso: todo lo que hay en las bitacoras, en orden. */
+function foHistorial(c){
+  const h = [], f = c.f || {};
+  if(c.tipo === "AL"){
+    const a = foLista()[c.k] || {}, ab = a.abierta || f.abierta;
+    if(ab) h.push({cuando:ab, txt:`<b>Abierta</b> (agente) · ${esc(AL_TIPOS[a.tipo||f.tipo]||a.tipo||f.tipo||"")}`});
+    if(f.creado) h.push({cuando:f.creado, txt:`Folio <b>${esc(f.folio)}</b> asignado`});
+    Object.values(AL.bit||{}).filter(x => x.alerta === c.k).forEach(x => h.push({cuando:x.cuando, por:x.por,
+      txt:`<b>${x.accion==="quitar"?"Justificación quitada":"Justificada"}</b>${x.motivo?" · "+esc(x.motivo):""} · «${esc(x.comentario||"")}»`}));
+    if(c.boleto) Object.values(EXC.bit||{}).filter(x => String(x.boleto) === String(c.boleto)).forEach(x => h.push({cuando:x.cuando, por:x.por,
+      txt:`<b>${x.accion==="restaurar"?"Boleto restaurado":"Boleto excluido"}</b>${x.motivo?" · "+esc(x.motivo):""} · «${esc(x.comentario||"")}»`}));
+    Object.values(FO.rebit||{}).filter(x => x.alerta === c.k).forEach(x => h.push(reHist(x)));
+    if(f.cerrada) h.push({cuando:f.cerrada, txt:`<b>Cerrada sola</b>: ya no aparece en la revisión (se corrigió el Excel)`});
+  } else if(c.tipo === "EX"){
+    Object.values(EXC.bit||{}).filter(x => String(x.boleto) === String(c.boleto)).forEach(x => h.push({cuando:x.cuando, por:x.por,
+      txt:`<b>${x.accion==="restaurar"?"Restaurado":"Excluido"}</b>${x.motivo?" · "+esc(x.motivo):""} · «${esc(x.comentario||"")}»`}));
+    if(f.creado) h.push({cuando:f.creado, txt:`Folio <b>${esc(f.folio)}</b> asignado`});
+  } else if(c.tipo === "RE"){
+    Object.values(FO.rebit||{}).filter(x => x.re === c.folio).forEach(x => h.push(reHist(x)));
+  }
+  Object.values(FO.bit||{}).filter(x => x.folio === c.folio).forEach(x => h.push({cuando:x.cuando, por:x.por, txt:`📝 ${esc(x.texto||"")}`}));
+  return h.sort((a,b) => String(a.cuando).localeCompare(String(b.cuando)));
+}
+function reHist(x){
+  const q = {solicitar:"solicitada", autorizar:"autorizada", negar:"negada", revertir:"revertida", cancelar:"cancelada"}[x.accion] || x.accion;
+  return {cuando:x.cuando, por:x.por, txt:`<b>${esc(x.re||"")} ${esc(q)}</b>${x.comentario?" · «"+esc(x.comentario)+"»":""}`};
+}
+const foHistHTML = h => `<div class="fo-hist">${h.map(x => `<div><span class="c">${alFecha(x.cuando)}${alHora(x.cuando)}</span><span>${x.txt}${x.por?` · <span class="nota">${quien(x.por)}</span>`:""}</span></div>`).join("") || '<div><span class="c">—</span><span class="nota">Sin movimientos.</span></div>'}</div>`;
+
+/* Todos los casos para Seguimiento */
+function foCasos(){
+  const L = foLista(), out = [], vistos = new Set();
+  Object.keys(FO.al).forEach(k => { const f = FO.al[k], a = L[k]; vistos.add(k);
+    out.push({tipo:"AL", k, f, folio:f.folio, n:f.n||0, fecha:(a||f).fecha, boleto:(a||f).boleto, desc:AL_TIPOS[(a||f).tipo]||(a||f).tipo,
+      proc: f.procedencia ? `${f.familia||""}${f.procedencia && f.familia ? " / " : ""}${f.procedencia||""}` : (f.familia||""), t:f.t, estado:estadoAL(k)}); });
+  Object.keys(L).filter(k => !vistos.has(k)).forEach(k => { const a = L[k];
+    out.push({tipo:"AL", k, f:{}, folio:null, n:1e9, fecha:a.fecha, boleto:a.boleto, desc:AL_TIPOS[a.tipo]||a.tipo, proc:a.familia||"", t:foTon(a), estado:estadoAL(k)}); });
+  Object.keys(FO.ex).forEach(b => { const f = FO.ex[b];
+    out.push({tipo:"EX", k:b, f, folio:f.folio, n:f.n||0, fecha:f.fecha, boleto:b, desc:"Exclusión · "+(f.motivo||""), proc:f.procedencia||"", t:f.t, estado:estadoEX(b)}); });
+  reOrden().forEach(r => out.push({tipo:"RE", k:r.folio, f:r, folio:r.folio, n:r.n||0, fecha:r.fecha, boleto:r.boleto, desc:"Reasignación",
+    proc:`${(r.de||{}).procedencia||"?"} → ${(r.a||{}).familia||"?"}`, t:r.t, estado:r.estado}));
+  out.forEach(c => { const h = foHistorial(c); c.ult = h[h.length-1] || null; c.nh = h.length; });
+  return out.sort((a,b) => String(b.fecha||"").localeCompare(String(a.fecha||"")) || a.tipo.localeCompare(b.tipo) || (b.n - a.n));
+}
+function foTon(a){ const b = a.bascula, x = a.excel; const kg = b && b.neto != null ? b.neto : x ? x.neto : null; return kg == null ? null : Math.round(kg)/1000; }
+
+/* ---------------- asignar folios y cierres (lo hace cualquier pantalla con permiso Alertas) ---------------- */
+async function foDespues(){
+  clearTimeout(foDespues.t); foDespues.t = setTimeout(foAsignar, 800);
+}
+async function foAsignar(){
+  if(!FO.ok || FO.ocupado || !P("alertas") || !AL.datos || !EXC.cargado) return;
+  if(FO.errAsignar && Date.now() - (FO.errT||0) < 5*60000) return;      // si fallo, no reintenta en ciclo
+  FO.errAsignar = null;
+  const e = (AL.datos.estado || {}); if(!e.revisado) return;
+  const L = foLista(), ahora = ahoraISO(), cambios = {};
+  const nuevosAL = Object.keys(L).filter(k => !FO.al[k])
+    .sort((a,b) => String(L[a].abierta||L[a].fecha||"").localeCompare(String(L[b].abierta||L[b].fecha||"")) || a.localeCompare(b));
+  const nuevosEX = Object.keys(EXC.lista).filter(b => !FO.ex[b])
+    .sort((a,b) => String((EXC.lista[a]||{}).cuando||"").localeCompare(String((EXC.lista[b]||{}).cuando||"")));
+  /* cierres: la alerta ya no esta (y la lista no viene recortada) */
+  if(!e.recortadas) Object.keys(FO.al).forEach(k => { const f = FO.al[k];
+    if(!f.cerrada && !L[k] && estadoAL(k) === "cerrada") cambios[`folios/AL/${k}/cerrada`] = ahora; });
+  Object.keys(FO.ex).forEach(b => { if(!FO.ex[b].cerrada && !EXC.lista[b]) cambios[`folios/EX/${b}/cerrada`] = ahora; });
+  if(!nuevosAL.length && !nuevosEX.length && !Object.keys(cambios).length) return;
+  FO.ocupado = true;
+  try{
+    for(let intento = 0; intento < 3; intento++){
+      const cont = (await traer("/folios_contador")) || {}, c = Object.assign({}, cambios);
+      const asigna = (serie, lst, hacer) => { let n = Number(cont[serie]) || 0;
+        lst.forEach(k => { n++; hacer(k, n, foNum(serie, n)); c[`folios_usados/${serie}/${n}`] = serie.slice(0,2) + "/" + k; });
+        if(lst.length) c[`folios_contador/${serie}`] = n; };
+      asigna("AL-" + anio2(), nuevosAL, (k, n, folio) => { const a = L[k], x = a.excel || {}, b = a.bascula || {};
+        c[`folios/AL/${k}`] = {folio, n, tipo:a.tipo||null, boleto:a.boleto||b.boleto||null, fecha:a.fecha||null, familia:a.familia||null,
+          procedencia:b.procedencia||b.grupo||null, t:foTon(a), archivo:x.archivo ? sinXlsx(x.archivo) : null, fila:x.fila||null,
+          abierta:a.abierta||null, creado:ahora, por:AUTH.email}; });
+      asigna("EX-" + anio2(), nuevosEX, (b, n, folio) => { const x = EXC.lista[b] || {};
+        c[`folios/EX/${b}`] = {folio, n, boleto:Number(b), fecha:x.fecha||null, procedencia:x.procedencia||null,
+          t:x.neto == null ? null : Math.round(x.neto)/1000, motivo:x.motivo||null, excluyo:x.por||null, creado:ahora, por:AUTH.email}; });
+      try{ await fb("PATCH", "/", c); break; }
+      catch(err){ if(intento === 2) throw err; await new Promise(r => setTimeout(r, 700 + Math.random()*900)); const f = await traerS("/folios");
+        if(f.ok){ FO.al = (f.data||{}).AL || {}; FO.ex = (f.data||{}).EX || {}; }
+        nuevosAL.splice(0, nuevosAL.length, ...nuevosAL.filter(k => !FO.al[k])); nuevosEX.splice(0, nuevosEX.length, ...nuevosEX.filter(b => !FO.ex[b])); }
+    }
+    const f = await traerS("/folios"); if(f.ok){ FO.al = (f.data||{}).AL || {}; FO.ex = (f.data||{}).EX || {}; }
+  }catch(err){ FO.errAsignar = err.message; FO.errT = Date.now(); }
+  FO.ocupado = false;
+  if(PRUEBA) pintarPrueba();
+  foPintarTodo(); if(AL.datos) pintarAlertas(); pintarExcluidos();
+}
+
+/* ---------------- piezas de la tarjeta de alerta ---------------- */
+function foEtiquetaAL(k){
+  if(!FO.cargado) return "";
+  const f = FO.al[k];
+  return (f ? `<span class="fo">${esc(f.folio)}</span>` : `<span class="fo" title="Se asigna en unos segundos">AL-…</span>`) + estTag(estadoAL(k));
+}
+function foBotonesAL(k){
+  if(!FO.cargado) return "";
+  const f = FO.al[k], c = {tipo:"AL", k, f:f||{}, folio:f && f.folio, boleto:(foLista()[k]||f||{}).boleto}, n = foHistorial(c).length;
+  return `<button class="btn" data-fohist="${esc(k)}">🕘 Historial (${n})</button>` + (f ? `<button class="btn" data-wa="AL:${esc(k)}">📋 Copiar para WhatsApp</button>` : "");
+}
+function foPanelAL(k){
+  if(FO.abre !== "AL:" + k) return "";
+  const f = FO.al[k] || {};
+  return foHistHTML(foHistorial({tipo:"AL", k, f, folio:f.folio, boleto:(foLista()[k]||f).boleto})) + foNotaHTML(f.folio);
+}
+const foNotaHTML = folio => folio && P("alertas") ? `<div class="fo-nota"><input maxlength="200" placeholder="Agregar nota de seguimiento (ej. «Ya le avisé a Alejandra»)" data-notain="${esc(folio)}"><button class="btn" data-nota="${esc(folio)}">Agregar</button></div>` : "";
+function foSugerencia(k, a){
+  if(a.tipo !== "procedencia" || !a.excel || !a.bascula || AL.rev[k]) return "";
+  const re = reDeAlerta(k), b = a.bascula, x = a.excel, dest = a.familia || "la procedencia del Excel";
+  if(re && (re.estado === "por_autorizar" || re.estado === "autorizada"))
+    return `<div class="fo-sug"><span class="et">↪ ${esc(re.folio)}</span>${re.estado === "por_autorizar"
+      ? `Reasignación <b>solicitada</b> por ${quien(re.solicito)} el ${alFecha(re.solicitado)}${alHora(re.solicitado)}. Espera autorización de Ana Olivas o Juan Carlos Graciano.`
+      : `Reasignación <b>autorizada</b> por ${quien(re.decidio)}: el boleto ${esc(re.boleto)} cuenta en <b>${esc(dest)}</b>.${FO_RE_FASE2 ? " (El ajuste de toneladas lo aplicará el agente 5.3.)" : ""}`}</div>`;
+  const pide = P("solicita_reasig"), abierta = FO.reForma === k;
+  const negada = re && (re.estado === "negada") ? `<br><span class="nota">La solicitud ${esc(re.folio)} fue negada por ${quien(re.decidio)}: «${esc(re.motivo_decision||"")}».</span>` : "";
+  return `<div class="fo-sug"><span class="et">SUGERENCIA</span>Reasignar el boleto <b>${esc(b.boleto)}</b> de <b>${esc(b.procedencia||b.grupo||"?")}</b> a <b>${esc(dest)}</b>, como dice el Excel ${esc(sinXlsx(x.archivo))} (fila ${esc(x.fila)}).
+    <br><span class="nota">Es solo una sugerencia: no cambia nada hasta que Ana Olivas o Juan Carlos Graciano la autoricen. Si el que está mal es el Excel, corrige el Excel y la alerta se cierra sola.</span>${negada}
+    ${pide && !abierta ? `<div class="al-acc" style="margin-top:6px"><button class="btn pri" data-pedir="${esc(k)}">✋ Solicitar autorización</button></div>` : ""}
+    ${pide && abierta ? reFormaHTML(k, a) : ""}</div>`;
+}
+function reFormaHTML(k, a){
+  const x = a.excel || {};
+  return `<div class="re-forma" data-reform="${esc(k)}">
+    <div class="campo"><label>Tarja o guía revisada</label><input class="rf-ev" maxlength="60" value="${esc(x.folio ? "Tarja "+x.folio : "")}" placeholder="Ej. Tarja 2746"></div>
+    <div class="campo" style="grid-column:span 2"><label>Por qué (obligatorio, mín. 10 letras)</label><textarea class="rf-mo" maxlength="300" placeholder="Ej. Revisé la guía: es de la Cooperativa; en báscula se capturó la clave equivocada."></textarea></div>
+    <div class="al-acc"><button class="btn pri rf-si" disabled>✋ Enviar solicitud</button><button class="btn rf-no">Cancelar</button>
+      <span class="nota">Tú sigues con tu trabajo: cuando autoricen se aplica solo y el caso se cierra.</span><span class="nota bad rf-msg"></span></div></div>`;
+}
+
+/* Enlaces de botones dentro de un contenedor (tarjetas, seguimiento, reasignaciones) */
+function foEnlazar(el){
+  if(!el) return;
+  el.querySelectorAll("[data-fohist]").forEach(b => b.addEventListener("click", () => { const id = "AL:" + b.dataset.fohist; FO.abre = FO.abre === id ? null : id; pintarAlertas(); }));
+  el.querySelectorAll("[data-wa]").forEach(b => b.addEventListener("click", () => foCopiar(foWhatsApp(b.dataset.wa), b)));
+  el.querySelectorAll("[data-nota]").forEach(b => b.addEventListener("click", () => foNota(b.dataset.nota, el.querySelector(`[data-notain="${CSS.escape(b.dataset.nota)}"]`))));
+  el.querySelectorAll("[data-pedir]").forEach(b => b.addEventListener("click", () => { FO.reForma = b.dataset.pedir; pintarAlertas(); }));
+  el.querySelectorAll("[data-reform]").forEach(f => reEnlazarForma(f, f.dataset.reform));
+  el.querySelectorAll("[data-reaut]").forEach(b => b.addEventListener("click", () => reDecidir(b.dataset.reaut, "autorizar")));
+  el.querySelectorAll("[data-reneg]").forEach(b => b.addEventListener("click", () => reDecidir(b.dataset.reneg, "negar")));
+  el.querySelectorAll("[data-rerev]").forEach(b => b.addEventListener("click", () => reDecidir(b.dataset.rerev, "revertir")));
+  el.querySelectorAll("[data-recan]").forEach(b => b.addEventListener("click", () => reDecidir(b.dataset.recan, "cancelar")));
+  el.querySelectorAll("[data-iral]").forEach(b => b.addEventListener("click", () => foIrA(b.dataset.iral)));
+}
+async function foNota(folio, inp){
+  const t = (inp && inp.value || "").trim(); if(t.length < 3) return;
+  const c = {}; c[`folios_bitacora/${idHist()}`] = {folio, texto:t.slice(0,200), por:AUTH.email, cuando:ahoraISO()};
+  try{ await fb("PATCH", "/", c); FO.bit = (await traer("/folios_bitacora")) || FO.bit; foPintarTodo(); pintarAlertas(); if(PRUEBA) pintarPrueba(); }
+  catch(e){ alert(e.message); }
+}
+function foLiga(folio){ return location.origin + location.pathname + "#" + folio; }
+function foWhatsApp(id){
+  const [tipo, k] = [id.slice(0,2), id.slice(3)];
+  if(tipo === "AL"){
+    const f = FO.al[k] || {}, a = foLista()[k] || {}, x = a.excel || {}, b = a.bascula || {};
+    return [`*${f.folio}* · Báscula Cieneguita`, `${alFecha(a.fecha||f.fecha)} · Boleto ${a.boleto||f.boleto||"—"} · ${tF(f.t != null ? f.t : foTon(a))} t`,
+      AL_TIPOS[a.tipo||f.tipo] || a.tipo || f.tipo,
+      x.archivo || f.archivo ? `Excel: ${sinXlsx(x.archivo||f.archivo)}, fila ${x.fila||f.fila}` : "",
+      b.procedencia || f.procedencia ? `Báscula: ${b.procedencia||f.procedencia}` : "",
+      `Estado: ${(ESTADOS[estadoAL(k)]||[""])[0]}`, `Ver: ${foLiga(f.folio)}`].filter(Boolean).join("\n");
+  }
+  if(tipo === "RE"){
+    const r = FO.re[k] || {}, a = r.a || {}, d = r.de || {};
+    return [`*${r.folio}* · Reasignación · Báscula Cieneguita`, `${alFecha(r.fecha)} · Boleto ${r.boleto} · ${tF(r.t)} t`,
+      `De: ${d.procedencia||"?"} (báscula)`, `A: ${a.familia||"?"} (Excel ${a.archivo||"?"}, fila ${a.fila||"?"})`,
+      r.evidencia ? `Evidencia: ${r.evidencia}` : "", `Por qué: ${r.motivo||""}`, `Solicitó: ${String(r.solicito||"").split("@")[0]}`,
+      `Estado: ${(ESTADOS[r.estado]||[""])[0]}`, r.estado === "por_autorizar" ? "Autorizan: Ana Olivas o Juan Carlos Graciano" : "",
+      `Ver: ${foLiga(r.folio)}`].filter(Boolean).join("\n");
+  }
+  const f = FO.ex[k] || {};
+  return [`*${f.folio}* · Exclusión · Báscula Cieneguita`, `${alFecha(f.fecha)} · Boleto ${f.boleto} · ${tF(f.t)} t · ${f.procedencia||""}`,
+    `Motivo: ${f.motivo||""}`, `Estado: ${(ESTADOS[estadoEX(k)]||[""])[0]}`, `Ver: ${foLiga(f.folio)}`].join("\n");
+}
+async function foCopiar(txt, btn){
+  try{ await navigator.clipboard.writeText(txt); }
+  catch(e){ const t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t); t.select(); try{ document.execCommand("copy"); }catch(_){} t.remove(); }
+  if(btn){ const o = btn.textContent; btn.textContent = "✔ Copiado"; setTimeout(() => { btn.textContent = o; }, 1600); }
+}
+
+/* ---------------- subnavegacion dentro de Alertas ---------------- */
+function foNav(){
+  $$("#alNav button").forEach(b => b.classList.toggle("on", b.dataset.sec === FO.sec));
+  $$("#p-alertas .card[data-sec]").forEach(c => c.classList.toggle("oculto", c.dataset.sec !== FO.sec));
+  const pend = AL.datos ? alPendientes().length : 0, porAut = reOrden().filter(r => r.estado === "por_autorizar").length;
+  $("#nNavL").textContent = pend; $("#nNavL").classList.toggle("oculto", !pend);
+  $("#nNavE").textContent = Object.keys(EXC.lista||{}).length;
+  $("#nNavR").textContent = porAut; $("#nNavR").classList.toggle("oculto", !porAut);
+}
+$$("#alNav button").forEach(b => b.addEventListener("click", () => { FO.sec = b.dataset.sec; foNav(); foPintarTodo(); }));
+function foIrA(folio){
+  FO.q = folio; FO.f = "todos"; FO.mes = ""; FO.sec = "seguimiento";
+  const t = document.querySelector('.tab[data-t="alertas"]'); if(t && $("#p-alertas").classList.contains("oculto")) t.click();
+  $("#foQ").value = folio; foNav(); foSeguimiento();
+  const c = foCasos().find(x => x.folio === folio); if(c){ FO.abre = c.tipo + ":" + c.k; foSeguimiento(); }
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+function foAbrirDesdeLiga(){
+  const m = /^#((AL|EX|RE)-\d\d-\d{4})$/.exec(location.hash || ""); if(!m) return;
+  let n = 0; const t = setInterval(() => { n++; if(FO.cargado && AL.datos || n > 40){ clearInterval(t); foIrA(m[1]); } }, 500);
+}
+
+/* ---------------- Seguimiento ---------------- */
+$("#foQ").addEventListener("input", e => { FO.q = e.target.value.trim(); foSeguimiento(); });
+$("#foMes").addEventListener("change", e => { FO.mes = e.target.value; foSeguimiento(); });
+function foSeguimiento(){
+  if(!FO.cargado) return;
+  const av = [];
+  if(!FO.ok && !PRUEBA) av.push(FO.status === 401 || FO.status === 403
+    ? "Los folios todavía no están activos: falta publicar las reglas de Firebase V19.23. Mientras, todo lo demás funciona igual."
+    : "No se pudieron leer los folios (sin red). Se reintenta solo.");
+  if(FO.errAsignar) av.push("No se pudieron asignar folios nuevos: " + esc(FO.errAsignar));
+  $("#foAviso").innerHTML = av.map(x => `<div class="al-aviso">⚠ ${x}</div>`).join("");
+  const casos = foCasos(), mesAct = hoyISO().slice(0,7);
+  const cuenta = e => casos.filter(c => c.estado === e).length;
+  const cerrMes = casos.filter(c => c.tipo === "AL" && ((c.estado === "cerrada" && String((c.f||{}).cerrada||"").slice(0,7) === mesAct)
+    || (c.estado === "reasignada" && String((reDeAlerta(c.k)||{}).decidido||"").slice(0,7) === mesAct))).length;
+  $("#foKpis").innerHTML = [["abierta", cuenta("abierta"), "Abiertas", "mal"], ["por_autorizar", cuenta("por_autorizar"), "Reasignaciones por autorizar", ""],
+    ["justificada", cuenta("justificada"), "Justificadas", ""], ["excluida", cuenta("excluida"), "Excluidas", ""], ["cerrada", cerrMes, "Cerradas o reasignadas este mes", "ok"]]
+    .map(([e, n, l, cl]) => `<div class="al-kpi ${n && cl==="mal" ? "mal" : cl==="ok" ? "ok" : ""}" style="cursor:pointer" data-kf="${e}"><div class="n">${n}</div><div class="l">${l}</div></div>`).join("");
+  $$("#foKpis [data-kf]").forEach(d => d.addEventListener("click", () => { FO.f = d.dataset.kf; foSeguimiento(); }));
+  const chips = [["todos","Todos"],["abierta","Abiertas"],["por_autorizar","Por autorizar"],["justificada","Justificadas"],["excluida","Excluidas"],["cerrada","Cerradas"],["RE","Reasignaciones"]];
+  $("#foChips").innerHTML = chips.map(([k,t]) => `<button class="al-chip${FO.f===k?" on":""}" data-ff="${k}">${t}</button>`).join("");
+  $$("#foChips [data-ff]").forEach(b => b.addEventListener("click", () => { FO.f = b.dataset.ff; foSeguimiento(); }));
+  const meses = [...new Set(casos.map(c => String(c.fecha||"").slice(0,7)).filter(Boolean))].sort().reverse();
+  const nomMes = m => { const [y, mm] = m.split("-"); return ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"][Number(mm)-1] + "-" + y.slice(2); };
+  $("#foMes").innerHTML = `<option value="">Todos los meses</option>` + meses.map(m => `<option value="${m}"${FO.mes===m?" selected":""}>${nomMes(m)}</option>`).join("");
+  const q = FO.q.toUpperCase();
+  const fil = casos.filter(c => (FO.f === "todos" || (FO.f === "RE" ? c.tipo === "RE" : c.estado === FO.f))
+    && (!FO.mes || String(c.fecha||"").slice(0,7) === FO.mes)
+    && (!q || String(c.folio||"").toUpperCase().includes(q) || String(c.boleto||"").includes(q)));
+  $("#foTabla").innerHTML = fil.map(c => { const id = c.tipo + ":" + c.k, ab = FO.abre === id;
+    const fila = `<tr class="clic${ab?" abierto":""}" data-abre="${esc(id)}"><td>${c.folio ? `<span class="fo">${esc(c.folio)}</span>` : '<span class="nota">asignando…</span>'}</td>
+      <td>${c.fecha ? alFecha(c.fecha) : "—"}</td><td class="num">${esc(c.boleto||"—")}</td><td>${esc(c.desc||"")}</td><td>${esc(c.proc||"")}</td>
+      <td class="num">${c.t == null ? "—" : tF(c.t)}</td><td>${estTag(c.estado)}${c.tipo==="AL" && reDeAlerta(c.k) ? ` <span class="nota">↪ ${esc(reDeAlerta(c.k).folio)}</span>` : ""}</td>
+      <td class="nota">${c.ult ? `${c.ult.por ? quien(c.ult.por)+" · " : ""}${alFecha(c.ult.cuando)}${alHora(c.ult.cuando)}` : "—"}</td></tr>`;
+    if(!ab) return fila;
+    const h = foHistorial(c), wa = c.folio ? `<button class="btn" data-wa="${c.tipo}:${esc(c.k)}">📋 Copiar para WhatsApp</button>` : "";
+    const ir = c.tipo === "AL" && foLista()[c.k] ? `<button class="btn" data-iralerta="${esc(c.k)}">Ver la alerta</button>` : c.tipo === "RE" ? `<button class="btn" data-irre="1">Ver en Reasignaciones</button>` : "";
+    return fila + `<tr class="fo-det"><td colspan="8">${foHistHTML(h)}<div class="al-acc">${wa}${ir}</div>${foNotaHTML(c.folio)}</td></tr>`;
+  }).join("") || `<tr><td colspan="8" class="nota">${casos.length ? "Nada con ese filtro." : "Sin casos todavía."}</td></tr>`;
+  $$("#foTabla [data-abre]").forEach(tr => tr.addEventListener("click", () => { FO.abre = FO.abre === tr.dataset.abre ? null : tr.dataset.abre; foSeguimiento(); }));
+  $$("#foTabla [data-iralerta]").forEach(b => b.addEventListener("click", () => { const k = b.dataset.iralerta; FO.sec = "lista"; AL.f = "todas"; foNav(); pintarAlertas();
+    const el = document.getElementById("al-" + k); if(el){ el.scrollIntoView({behavior:"smooth", block:"center"}); el.style.outline = "2px solid var(--s7)"; setTimeout(() => el.style.outline = "", 2500); } }));
+  $$("#foTabla [data-irre]").forEach(b => b.addEventListener("click", () => { FO.sec = "reasig"; foNav(); foReasig(); }));
+  foEnlazar($("#foTabla"));
+}
+
+/* ---------------- Reasignaciones ---------------- */
+function reEnlazarForma(el, k){
+  const q = s => el.querySelector(s), val = () => { q(".rf-si").disabled = (q(".rf-mo").value||"").trim().length < 10; };
+  q(".rf-mo").addEventListener("input", val);
+  q(".rf-no").addEventListener("click", () => { FO.reForma = null; pintarAlertas(); });
+  q(".rf-si").addEventListener("click", async () => {
+    const a = foLista()[k]; if(!a) return;
+    const b = a.bascula || {}, x = a.excel || {};
+    if(reActiva(b.boleto)){ q(".rf-msg").textContent = "Ese boleto ya tiene una reasignación en curso."; return; }
+    if(!confirm(`¿Solicitar que el boleto ${b.boleto} (${tF(foTon(a))} t) cuente en ${a.familia} en lugar de ${b.procedencia||b.grupo}?\n\nNo cambia nada hasta que Ana Olivas o Juan Carlos Graciano lo autoricen.`)) return;
+    q(".rf-si").disabled = true;
+    try{ await reSolicitar(k, a, (q(".rf-ev").value||"").trim().slice(0,60), (q(".rf-mo").value||"").trim().slice(0,300)); FO.reForma = null; }
+    catch(e){ q(".rf-msg").textContent = e.message; q(".rf-si").disabled = false; return; }
+    await cargarFolios(); pintarAlertas(); if(PRUEBA) pintarPrueba();
+  });
+}
+async function reSolicitar(k, a, evidencia, motivo){
+  const b = a.bascula || {}, x = a.excel || {}, serie = "RE-" + anio2(), ahora = ahoraISO();
+  for(let intento = 0; intento < 3; intento++){
+    const n = (Number((await traer("/folios_contador/" + serie))) || 0) + 1, folio = foNum(serie, n), c = {};
+    const hist = [];
+    Object.values(AL.bit||{}).filter(z => z.alerta === k).forEach(z => hist.push(`${String(z.cuando).slice(0,16)} ${z.accion==="quitar"?"justificación quitada":"justificada"} (${String(z.por||"").split("@")[0]}) «${z.comentario||""}»`));
+    c[`reasignaciones/${folio}`] = {folio, n, alerta:k, folio_al:foDeAlerta(k), boleto:Number(b.boleto), fecha:a.fecha||b.fecha||null, t:foTon(a), kg:b.neto==null?null:b.neto,
+      de:{procedencia:b.procedencia||null, grupo:b.grupo||null},
+      a:{familia:a.familia||null, archivo:x.archivo ? sinXlsx(x.archivo) : null, fila:x.fila||null},
+      bascula:{entrada:b.entrada||null, bruto:b.bruto==null?null:b.bruto, tara:b.tara==null?null:b.tara, chofer:b.chofer||null, placas:b.placas||null, tarja:b.tarja||null},
+      excel:{chofer:x.chofer||null, camion:x.camion||null, lote:x.lote||null, folio:x.folio||null, bruto:x.bruto==null?null:x.bruto, tara:x.tara==null?null:x.tara},
+      pista:a.pista||null, antecedentes:hist.length ? hist.join(" | ").slice(0,600) : null,
+      evidencia:evidencia||null, motivo, solicito:AUTH.email, solicitado:ahora, estado:"por_autorizar"};
+    c[`reasignaciones_bitacora/${idHist()}`] = {re:folio, alerta:k, boleto:Number(b.boleto), accion:"solicitar", comentario:motivo, por:AUTH.email, cuando:ahora};
+    c[`folios_contador/${serie}`] = n; c[`folios_usados/${serie}/${n}`] = "RE/" + folio;
+    try{ await fb("PATCH", "/", c); return folio; }
+    catch(e){ if(intento === 2) throw e; await new Promise(r => setTimeout(r, 600 + Math.random()*800)); }
+  }
+}
+async function reDecidir(id, accion){
+  const r = FO.re[id]; if(!r) return;
+  const yo = AUTH.email, ahora = ahoraISO();
+  if(accion !== "cancelar" && !P("autoriza_reasig")) return alert("Solo quien tiene la casilla «Autoriza reasignación» puede decidir.");
+  if(accion !== "cancelar" && r.solicito === yo) return alert("Quien solicita no puede autorizar su propia solicitud.");
+  let com = null;
+  if(accion === "autorizar"){
+    if(!confirm(`¿Autorizar ${id}?\n\nEl boleto ${r.boleto} (${tF(r.t)} t) del ${alFecha(r.fecha)} contará en ${(r.a||{}).familia} en lugar de ${(r.de||{}).procedencia}.\nRevuelta no se toca y se puede revertir.`)) return;
+    com = (prompt("Comentario (opcional):", "") || "").trim().slice(0,300) || null;
+  } else {
+    const pr = {negar:`¿Por qué se niega ${id}? (obligatorio, mín. 10 letras)\nLa alerta vuelve a ABIERTA.`,
+                revertir:`Revertir ${id}: el boleto ${r.boleto} vuelve a ${(r.de||{}).procedencia}.\n¿Por qué? (obligatorio, mín. 10 letras)`,
+                cancelar:`¿Cancelar tu solicitud ${id}? Motivo (obligatorio, mín. 10 letras):`}[accion];
+    const t = prompt(pr, ""); if(t === null) return;
+    if(t.trim().length < 10) return alert("El motivo es obligatorio (mínimo 10 letras).");
+    com = t.trim().slice(0,300);
+  }
+  const n = Object.assign({}, r);
+  if(accion === "autorizar"){ n.estado = "autorizada"; n.decidio = yo; n.decidido = ahora; n.motivo_decision = com; }
+  if(accion === "negar"){ n.estado = "negada"; n.decidio = yo; n.decidido = ahora; n.motivo_decision = com; }
+  if(accion === "revertir"){ n.estado = "revertida"; n.revirtio = yo; n.revertido = ahora; n.motivo_revertir = com; }
+  if(accion === "cancelar"){ n.estado = "cancelada"; n.cancelado = ahora; n.motivo_decision = com; }
+  const c = {}; c[`reasignaciones/${id}`] = n;
+  c[`reasignaciones_bitacora/${idHist()}`] = {re:id, alerta:r.alerta||null, boleto:r.boleto, accion, comentario:com, por:yo, cuando:ahora};
+  try{ await fb("PATCH", "/", c); }catch(e){ return alert(e.message); }
+  await cargarFolios(); if(AL.datos) pintarAlertas(); if(PRUEBA) pintarPrueba();
+}
+function reContexto(r){
+  const d = r.de || {}, a = r.a || {}, b = r.bascula || {}, x = r.excel || {}, soyAut = P("autoriza_reasig"), soyYo = r.solicito === AUTH.email;
+  const fecha = alFecha(r.fecha), puede = soyAut && !soyYo;
+  const lock = (txt, attr) => puede ? `<button class="btn${attr.startsWith("data-reaut")?" pri":""}" ${attr}>${txt}</button>`
+    : `<button class="btn lock" disabled title="${soyYo && soyAut ? "Quien solicita no autoriza" : "Solo lectura · autorizan Ana Olivas o Juan Carlos Graciano"}">🔒 ${txt.replace(/^[✔✖↩] /,"")}</button>`;
+  let acc = "";
+  if(r.estado === "por_autorizar"){
+    acc = lock("✔ Autorizar", `data-reaut="${esc(r.folio)}"`) + lock("✖ Negar (pide motivo)", `data-reneg="${esc(r.folio)}"`)
+      + (!puede ? `<span class="nota">${soyYo ? "Tú la solicitaste; decide Ana Olivas o Juan Carlos Graciano." : "Solo lectura · autorizan Ana Olivas o Juan Carlos Graciano"}</span>` : "")
+      + (soyYo ? `<button class="btn" data-recan="${esc(r.folio)}">Cancelar mi solicitud</button>` : "");
+  } else if(r.estado === "autorizada"){
+    acc = lock("↩ Revertir (pide motivo)", `data-rerev="${esc(r.folio)}"`);
+  }
+  const ver = `<button class="btn" data-ver="${esc(r.boleto)}" data-fecha="${esc(r.fecha||"")}">Ver boleto en Detalle</button>`;
+  const al = r.folio_al ? `<button class="btn" data-iral="${esc(r.folio_al)}">Ver ${esc(r.folio_al)}</button>` : "";
+  const t = tF(r.t);
+  return `<div class="re-card ${esc(r.estado)}">
+    <div class="al-h"><span class="fo">${esc(r.folio)}</span>${estTag(r.estado)}<span class="al-donde">solicitada ${alFecha(r.solicitado)}${alHora(r.solicitado)}${r.folio_al ? " · origen "+esc(r.folio_al) : ""}</span></div>
+    <div class="re-pide">Se solicita: contar el boleto <b>${esc(r.boleto)}</b> en <b>${esc(a.familia||"?")}</b> en lugar de <b>${esc(d.procedencia||d.grupo||"?")}</b>.</div>
+    <div class="re-g">
+      <div><b class="t">① El viaje (báscula)</b>Boleto <b>${esc(r.boleto)}</b> · ${fecha}${alHora(b.entrada)}<br>${esc(b.chofer||"—")}${b.placas?" · placas "+esc(b.placas):""}${b.tarja?" · tarja "+esc(b.tarja):""}<br>
+        ${kgF(b.bruto)} − ${kgF(b.tara)} = <b>${kgF(r.kg)} kg</b><br>Registrado como: <b>${esc(d.procedencia||d.grupo||"?")}</b></div>
+      <div><b class="t">Lo que dice el Excel de fletes</b>${esc(a.archivo||"?")} · <b>fila ${esc(a.fila||"?")}</b><br>${esc(x.chofer||"—")}${x.camion?" · camión "+esc(x.camion):""}${x.lote?" · "+esc(x.lote):""}<br>
+        ${x.folio?"Tarja "+esc(x.folio)+" · ":""}${kgF(x.bruto)} − ${kgF(x.tara)} = ${kgF(x.bruto!=null&&x.tara!=null?x.bruto-x.tara:null)} kg${x.bruto===b.bruto && x.tara===b.tara ? " · <b>mismo peso</b>" : ""}</div>
+      <div><b class="t">② Por qué se sugiere</b>${esc(r.pista || "El mismo boleto aparece en el Excel de otra procedencia.")}<br><span class="nota">El Flash encontró este boleto (mismo bruto y tara) en el Excel de ${esc(a.familia||"?")}.</span></div>
+      <div><b class="t">Lo que dice quien solicita</b>${quien(r.solicito)}: «${esc(r.motivo||"")}»${r.evidencia ? `<br>📎 ${esc(r.evidencia)}` : ""}</div>
+      <div class="re-cambia"><b class="t">③ Qué cambia si se autoriza</b><span class="re-mas">${esc(a.familia||"?")} +${t} t</span> · <span class="re-menos">${esc(d.procedencia||d.grupo||"?")} −${t} t</span> (${fecha})<br>
+        <b>Revuelta no se toca.</b> Se puede revertir.</div>
+      <div><b class="t">Antecedentes</b>${foHistorial({tipo:"AL", k:r.alerta, f:FO.al[r.alerta]||{}, folio:r.folio_al, boleto:r.boleto}).map(h => `${alFecha(h.cuando)}${alHora(h.cuando)} · ${h.txt.replace(/<[^>]+>/g,"")}`).join("<br>") || '<span class="nota">Sin antecedentes.</span>'}</div>
+    </div>
+    ${r.estado !== "por_autorizar" ? `<div class="nota" style="margin-top:8px">${r.decidio ? `${r.estado==="negada"?"Negó":"Autorizó"}: <b>${quien(r.decidio)}</b> · ${alFecha(r.decidido)}${alHora(r.decidido)}${r.motivo_decision?" · «"+esc(r.motivo_decision)+"»":""}` : ""}${r.revirtio ? `<br>Revirtió: <b>${quien(r.revirtio)}</b> · ${alFecha(r.revertido)}${alHora(r.revertido)} · «${esc(r.motivo_revertir||"")}»` : ""}${r.estado==="cancelada" ? `Cancelada por quien la pidió · «${esc(r.motivo_decision||"")}»` : ""}</div>` : ""}
+    ${FO_RE_FASE2 && (r.estado === "por_autorizar" || r.estado === "autorizada") ? `<div class="re-fase">ℹ Versión de prueba: la autorización queda registrada con folio y bitácora. El movimiento de toneladas en Hoy, Histórico y Campañas lo aplicará el agente 5.3 (siguiente paso).</div>` : ""}
+    <div class="al-acc">${acc}${ver}${al}<button class="btn" data-wa="RE:${esc(r.folio)}">📋 Copiar aviso para WhatsApp</button></div></div>`;
+}
+function foReasig(){
+  if(!FO.cargado) return;
+  const ve = P("alertas") || P("autoriza_reasig") || P("ve_reasig");
+  const todas = reOrden(), pend = todas.filter(r => r.estado === "por_autorizar");
+  $("#reLista").innerHTML = (!ve ? '<p class="nota">Sin permiso para ver reasignaciones.</p>' : "")
+    + (pend.length ? pend.map(reContexto).join("") : '<p class="nota">No hay reasignaciones por autorizar.</p>');
+  $("#reTabla").innerHTML = todas.map(r => `<tr><td><span class="fo">${esc(r.folio)}</span></td><td>${alFecha(r.fecha)}</td><td class="num">${esc(r.boleto)}</td>
+    <td>${esc((r.de||{}).procedencia||"?")} → ${esc((r.a||{}).familia||"?")}</td><td class="num">${tF(r.t)}</td><td>${quien(r.solicito)}</td>
+    <td>${r.decidio ? quien(r.decidio) : "—"}${r.revirtio ? "<br>↩ "+quien(r.revirtio) : ""}</td><td>${estTag(r.estado)}</td>
+    <td>${r.estado==="autorizada" ? (P("autoriza_reasig") ? `<button class="btn" data-rerev="${esc(r.folio)}">↩ Revertir</button>` : `<button class="btn lock" disabled>🔒 Revertir</button>`) : ""}</td></tr>`).join("")
+    || '<tr><td colspan="9" class="nota">Sin reasignaciones todavía.</td></tr>';
+  const cont = $("#p-alertas .card[data-sec=reasig]");
+  foEnlazar(cont);
+  cont.querySelectorAll("[data-ver]").forEach(b => b.addEventListener("click", () => alVerDetalle(b.dataset.ver, b.dataset.fecha)));
+}
+function foCampana(){
+  const b = $("#bCampana"); if(!b) return;
+  const n = reOrden().filter(r => r.estado === "por_autorizar").length;
+  b.querySelector(".n").textContent = n;
+  b.classList.toggle("pri", n > 0);
+  b.title = n ? `${n} reasignación(es) por autorizar` : "Sin reasignaciones por autorizar";
+}
+$("#bCampana").addEventListener("click", () => { FO.sec = "reasig";
+  const t = document.querySelector('.tab[data-t="alertas"]'); if(t) t.click(); foNav(); foReasig(); window.scrollTo({top:0, behavior:"smooth"}); });
+
+/* ---------------- Instrucciones ---------------- */
+function foInstr(){
+  const el = $("#insCard"); if(el.dataset.listo) return; el.dataset.listo = 1;
+  const fila = (a, s, q) => `<tr><td><b>${a}</b></td><td>${s}</td><td>${q}</td></tr>`;
+  el.innerHTML = `<h2>📖 ¿Qué hago con cada alerta?</h2>
+    <div class="tabla-caja"><table><thead><tr><th>Alerta</th><th>Qué significa</th><th>Qué hacer</th></tr></thead><tbody>
+    ${fila("Procedencia distinta", "El Excel y la báscula traen el mismo boleto en procedencias diferentes.", "Revisar la guía. Si el Excel está mal → <b>corregir el Excel</b>. Si la báscula está mal → <b>✋ Solicitar autorización</b> (reasignación). <b>Nunca justificar.</b>")}
+    ${fila("Producto distinto", "Jal en uno y Mineral en el otro.", "Revisar la guía y corregir el Excel (nombre del archivo o columna CONTENIDO). Se cierra sola.")}
+    ${fila("En báscula, no en Excel", "Pesó en báscula pero no hay fila en ningún Excel.", "Capturar la fila en su Excel de fletes. Si no fue viaje real → excluir el boleto.")}
+    ${fila("En Excel, no en báscula", "Fila en el Excel sin boleto en báscula.", "Revisar folio, tarja y pesos de la fila; corregirlos. Avisar si el boleto no existe.")}
+    ${fila("Posible duplicado / 0 kg", "La misma pesada dos veces, o boleto sin peso.", "Excluir el boleto que sobra (motivo Duplicado o Pesada errónea). Justificar solo si fueron dos viajes reales.")}
+    ${fila("Peso o neto distinto", "El peso del Excel no es el de báscula.", "Corregir el Excel con el peso de báscula (bruto − tara). Manda la báscula.")}
+    ${fila("Tarja / folio / boleto distinto", "La tarja o el número de boleto del Excel no coincide.", "Revisar la tarja física y corregir el Excel.")}
+    </tbody></table></div>
+    <div class="tip">💡 <b>Justificar</b> solo cuando el viaje es real y no lleva flete (por ejemplo, material propio sin pago). En cualquier otro caso: corregir, excluir o reasignar.</div>
+    <h3>Estados</h3>
+    <div class="ests">${["abierta","cerrada","excluida","justificada","por_autorizar","reasignada","negada","revertida"].map(e => `${estTag(e)} <span class="nota">${ESTADOS[e][2]||""}</span>`).join(" &nbsp; ")}</div>
+    <h3>Reasignación (solo con autorización)</h3>
+    <ol><li>Solo desde una alerta <b>Procedencia distinta</b>; ahí aparece como <b>SUGERENCIA</b>.</li>
+      <li>El destino es el que dice el Excel (no se escribe). Se anota la tarja o guía revisada y el porqué.</li>
+      <li>Da clic en <b>✋ Solicitar autorización</b> y sigue con tu trabajo. Queda <b>POR AUTORIZAR</b> con folio RE.</li>
+      <li>Autorizan <b>Ana Olivas</b> o <b>Juan Carlos Graciano</b> (casilla «Autoriza reasignación»). Quien solicita no autoriza. Negar o revertir piden motivo.</li>
+      <li>Revuelta no se toca. Todo queda en el historial del caso y no se puede borrar.</li>
+      <li>Mes ya cerrado en costos o balance: antes de solicitar, avisar a Ana o JC.</li></ol>
+    <h3>Folios y avisos</h3>
+    <ol><li><b>AL</b> alerta · <b>EX</b> exclusión · <b>RE</b> reasignación (ej. AL-26-0019). El folio se pone solo y no cambia.</li>
+      <li>Para avisar: botón <b>📋 Copiar para WhatsApp</b> y pegar en el chat. El mensaje lleva una liga directa al caso.</li>
+      <li>Cada mañana revisar <b>📋 Seguimiento</b>: que no queden ABIERTAS de días ya cerrados.</li>
+      <li>Para dejar constancia de una llamada o aviso, abre el caso y usa <b>Agregar nota</b>.</li></ol>`;
+}
+
 /* V19: nada se carga hasta que haya sesion y el correo este autorizado. */
 function arrancar(){
   if(arrancar.ya) return; arrancar.ya = true;
@@ -3781,7 +4411,8 @@ function arrancar(){
   setInterval(vuelta, REFRESCO_MS);
   setInterval(sello, 20000);
   if(AUTH.perm && AUTH.perm.alertas){ cargarAlertas(true); setInterval(()=>cargarAlertas(false), 5*60000);
-    cargarExcluidos().then(()=>{ cargar(); }); setInterval(cargarExcluidos, 5*60000); }
+    cargarExcluidos().then(()=>{ cargar(); }); setInterval(cargarExcluidos, 5*60000);
+    cargarFolios(); setInterval(cargarFolios, 2*60000); foAbrirDesdeLiga(); }
   setInterval(()=>{ if(!$("#p-hoy").classList.contains("oculto")){ pintarPulso(); pintarFeed(); } }, 15000);
 }
 (async ()=>{
