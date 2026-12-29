@@ -91,6 +91,16 @@ V5.0 - Una sola alerta cuando solo cambia un peso, y antiguedad
   ("en bascula, no en Excel" + "en Excel, no en bascula"). Cada alerta
   trae "abierta": desde cuando existe, para mostrar los dias que lleva.
 
+V5.3 - Reasignaciones autorizadas (29-dic-26)
+  Lee /reasignaciones y, para cada una AUTORIZADA, cuenta el boleto en la
+  procedencia destino (la del Excel de fletes): el boleto sube con grupo y
+  procedencia del destino y guarda los de bascula en grupo_bascula /
+  procedencia_bascula, mas el folio en "reasignado". Asi el resumen del dia,
+  las campanas y el cuadre ven el camion donde va. Si una reasignacion se
+  autoriza, se niega o se revierte, su dia se vuelve a procesar solo (igual
+  que los excluidos). Revuelta no se toca. Si Firebase no responde se usa lo
+  ultimo que se vio; si algo falla, todo sigue como la V5.2.
+
 V5.2 - Producto distinto y tipo de material por Excel
   Los Excel de fletes cuyo nombre dice JAL o MINERAL (los de Ruben
   Cervantes: "Flete de Jal ...", "Flete Mineral de Metal Molino ...")
@@ -123,7 +133,7 @@ import urllib.error
 import urllib.parse
 from datetime import datetime, timedelta
 
-VERSION = "5.2"
+VERSION = "5.3"
 BASE = os.path.dirname(os.path.abspath(__file__))
 ARCHIVO_CONFIG = os.path.join(BASE, "config.json")
 ARCHIVO_STOP = os.path.join(BASE, "STOP")
@@ -1177,6 +1187,8 @@ ARCHIVO_EXCL = os.path.join(BASE, "excluidos_vistos.json")
 EXCL = {}                 # boleto (int) -> {motivo, comentario, por, cuando, fecha}
 TIPOS = {}                # V5.2: boleto (texto) -> {tipo, fecha}, lo calcula el cuadre
 EXCL_CAMPOS = ("motivo", "comentario", "por", "cuando", "fecha")
+ARCHIVO_REASIG = os.path.join(BASE, "reasig_vistas.json")   # V5.3
+REASIG = {}               # V5.3: boleto (int) -> {grupo, re, fecha} de las AUTORIZADAS
 
 
 def _fb_leer(ruta):
@@ -1247,6 +1259,81 @@ def cargar_excluidos():
 
 def excluido(boleto):
     return EXCL.get(_entero(boleto))
+
+
+# --------------------------------------------------------------------------
+# V5.3 · Reasignaciones autorizadas
+# --------------------------------------------------------------------------
+def _reasig_previas():
+    try:
+        with open(ARCHIVO_REASIG, "r", encoding="utf-8") as f:
+            d = json.load(f)
+        return {int(k): v for k, v in (d.get("boletos") or {}).items()}
+    except Exception:
+        return {}
+
+
+def guardar_reasig_vistas():
+    try:
+        tmp = ARCHIVO_REASIG + ".nuevo"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump({"boletos": {str(k): v for k, v in REASIG.items()},
+                       "guardado": datetime.now().isoformat(timespec="seconds")},
+                      f, ensure_ascii=False)
+        os.replace(tmp, ARCHIVO_REASIG)
+    except Exception as e:
+        log("No se pudo guardar reasig_vistas.json (%s)" % e, "WARN")
+
+
+def cargar_reasignaciones():
+    """Lee /reasignaciones. Deja en REASIG solo las AUTORIZADAS y devuelve
+    {fecha: [boletos]} de los dias que hay que recalcular porque una
+    reasignacion se autorizo, se nego/revirtio o cambio de destino desde la
+    ultima vez. Si Firebase no responde, se usa lo ultimo que se vio y no se
+    recalcula nada (devuelve None)."""
+    global REASIG
+    previo = _reasig_previas()
+    ok, datos = _fb_leer("reasignaciones")
+    if not ok:
+        REASIG = previo
+        return None
+    actual = {}
+    for folio, v in (_como_dict(datos) or {}).items():
+        if not isinstance(v, dict) or str(v.get("estado") or "") != "autorizada":
+            continue
+        b = _entero(v.get("boleto"))
+        destino = str(((v.get("a") or {}).get("familia")) or "").strip().upper()
+        fecha = str(v.get("fecha") or "")[:10]
+        if b is None or not destino:
+            continue
+        actual[b] = {"grupo": destino, "re": str(v.get("folio") or folio), "fecha": fecha}
+    REASIG = actual
+    cambios = {}
+    for b in set(actual) | set(previo):
+        if actual.get(b) == previo.get(b):
+            continue
+        f = str((actual.get(b) or previo.get(b) or {}).get("fecha") or "")[:10]
+        if not re.match(r"^\d{4}-\d{2}-\d{2}$", f):
+            log("Reasignacion del boleto %s sin fecha valida; no se recalcula su dia." % b, "WARN")
+            f = ""
+        cambios.setdefault(f, []).append(b)
+    return cambios
+
+
+def aplicar_reasignacion(r):
+    """Si el boleto tiene reasignacion autorizada, lo cuenta en el destino.
+    Conserva lo que registro bascula. No toca nada mas."""
+    x = REASIG.get(_entero(r.get("boleto")))
+    if not x:
+        return r
+    if x["grupo"] == (r.get("grupo") or ""):
+        return r                       # ya estaba donde va
+    r["grupo_bascula"] = r.get("grupo")
+    r["procedencia_bascula"] = r.get("procedencia")
+    r["grupo"] = x["grupo"]
+    r["procedencia"] = x["grupo"]
+    r["reasignado"] = x["re"]
+    return r
 
 
 # --------------------------------------------------------------------------
@@ -2806,6 +2893,15 @@ def main():
     if EXCL:
         log("Excluidos del Flash: %d boleto(s)" % len(EXCL))
 
+    # ---- V5.3: reasignaciones autorizadas ----
+    reas_cambios = None
+    try:
+        reas_cambios = cargar_reasignaciones()
+    except Exception as e:
+        log("Reasignaciones: no se pudieron revisar (%s). Corrida normal." % e, "WARN")
+    if REASIG:
+        log("Reasignaciones autorizadas: %d boleto(s)" % len(REASIG))
+
     dias = [hoy - timedelta(days=i) for i in range(0, n_dias + 1)]
 
     # V4.3: viajes de Excel. En la corrida de la carga se agregan sus dias.
@@ -2825,13 +2921,18 @@ def main():
     normales = {d.strftime("%Y-%m-%d") for d in dias}
     inicio_normal = dias[-1].strftime("%Y-%m-%d")
     excl_dias = sorted(f for f in (excl_cambios or {}) if f)
+    reas_dias = sorted(f for f in (reas_cambios or {}) if f)      # V5.3
+    if reas_dias:
+        log("Reasignaciones: cambio en %s. Se recalcula: %s." % (
+            ", ".join(str(b) for v in reas_cambios.values() for b in v), ", ".join(reas_dias)))
+    excl_dias = sorted(set(excl_dias) | set(reas_dias))
     for f in excl_dias:
         if f not in normales and f not in {d.strftime("%Y-%m-%d") for d in dias}:
             dias.append(datetime.strptime(f, "%Y-%m-%d"))
     if excl_dias:
         dias.sort(reverse=True)
         log("Excluidos: cambio en %s. Se recalcula: %s." % (
-            ", ".join(str(b) for v in excl_cambios.values() for b in v), ", ".join(excl_dias)))
+            ", ".join(str(b) for v in (excl_cambios or {}).values() for b in v) or "reasignaciones", ", ".join(excl_dias)))
     excl_falla = False
 
     total_cerrados = 0
@@ -2851,6 +2952,11 @@ def main():
                 excl_falla = True    # se recalcula en la siguiente corrida
             continue
         registros = [r for r in (normalizar(c, abierto=False) for c in crudos) if r]
+        for r in registros:                    # V5.3: antes de lotes y resumen
+            try:
+                aplicar_reasignacion(r)
+            except Exception:
+                pass
         leidos.append((d, d.strftime("%Y-%m-%d"), registros))
 
     campanas_abiertas = []
@@ -2973,6 +3079,15 @@ def main():
             vaciar_lote()
             if not RED_CAIDA[0]:
                 guardar_excluidos_vistos()
+
+    if reas_cambios is not None and not CFG.get("modo_observacion"):   # V5.3
+        if excl_falla or RED_CAIDA[0]:
+            if reas_dias:
+                log("Reasignaciones: no se pudo recalcular (bascula o red). Se repite.", "WARN")
+        elif reas_cambios or not os.path.exists(ARCHIVO_REASIG):
+            vaciar_lote()
+            if not RED_CAIDA[0]:
+                guardar_reasig_vistas()
 
     if recalculo:
         marcar_orden(recalculo)

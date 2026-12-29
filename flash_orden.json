@@ -1,5 +1,5 @@
 {
-  "_nota": "V19.22 (17-nov-26): solo configuracion, sin agente nuevo. Arturo Quezada: MINERAL ARTURO QUEZADA y SAN LORENZO ING AQ son la misma mina (confirmado por bascula, Alejandra, 17-nov-26) y se comparan juntas en el cuadre, igual que VINATITA. V5.2: alerta 'Producto distinto' (Excel de Jal vs Mineral en bascula) y tipo de material por Excel (JAL, MINERAL METAL MOLINO...) para el desglose de Ruben Cervantes en el tablero. V5.1 sigue: concentrados fuera del cuadre.",
+  "_nota": "V5.3 (29-dic-26): reasignaciones autorizadas cuentan el boleto en la procedencia destino (resumen, campanas y cuadre); se recalculan solos los dias que cambian. Revuelta no se toca. Configuracion igual que V19.22: Arturo Quezada (MINERAL ARTURO QUEZADA = SAN LORENZO ING AQ) y VINATITA se comparan juntas; V5.2 tipo de material por Excel; V5.1 concentrados fuera del cuadre.",
   "id": "recarga-pesada-nov25",
   "carga_desde": "2025-11-01",
   "config": {
@@ -27,7 +27,7 @@
     "sha256": "42e68f5149ec0128623d351ff75720cb43e6c37ecab99dbbea9ef52a8785a585"
   },
   "actualizar": {
-    "sha256": "33fb56ed4b8ffe8acac3529ecc30758bb6d90214c769ac91674036cd3f2d42d4",
+    "sha256": "bd5d654b6e9a85e467d56be8cd5a41dee9790a64df3b2f3e4eca7ecfc2e45f60",
     "url": "https://raw.githubusercontent.com/csalido-glitch/flash-revuelta-visor/main/flash_agente_nuevo.py"
   }
 }
