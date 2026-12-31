@@ -1119,7 +1119,7 @@ table.fo-t tr.abierto td{background:var(--plane)}
   <p class="pie">
     Minera Río Tinto · el dato viene directo de la báscula, sin captura manual, salvo los viajes marcados <b>Excel</b> (2025, Revuelta caído).<br>
     <span id="pieSalud">—</span>
-    <span class="sello">Báscula Cieneguita · Urique, Chihuahua (V19.24 · 30-dic-2026)</span>
+    <span class="sello">Báscula Cieneguita · Urique, Chihuahua (V19.25 · 31-dic-2026)</span>
   </p>
 </div>
 
@@ -3080,6 +3080,7 @@ $("#hCsv").addEventListener("click",()=>{
    DETALLE
    =================================================================== */
 let cargando=false;
+const DET_MAX = 3000;   // V19.25: renglones maximos que se pintan (el total y el CSV cuentan todo)
 async function cargarDetalle(){
   if(cargando) return; cargando=true;
   const d=$("#fDesde").value||S.fecha, h=$("#fHasta").value||S.fecha;
@@ -3088,10 +3089,17 @@ async function cargarDetalle(){
     dias.push(c.getFullYear()+"-"+String(c.getMonth()+1).padStart(2,"0")+"-"+String(c.getDate()).padStart(2,"0"));
     c.setDate(c.getDate()+1);
   }
-  S.detCorte = (c<=fin) ? dias[dias.length-1] : null;   // V19.3: avisar si el rango se corto a 62 dias
-  const packs = await Promise.all(dias.map(f=>traer("/boletos/"+f)));
+  S.detCorte = null;   // V19.25: ya no se corta a 62 dias
   S.detalle=[];
-  packs.forEach(p=>{ if(p) Object.values(p).forEach(r=>S.detalle.push(r)); });
+  if(c<=fin){
+    /* V19.25: rango de mas de 62 dias -> se pide entero a Firebase en tramos de 3 meses
+       (igual que el CSV) y se muestra completo. La tabla pinta hasta DET_MAX renglones. */
+    try{ S.detalle = await boletosRango(d, h); }
+    catch(e){ $("#pieN").textContent = "No se pudo cargar todo el rango: "+e.message; S.detalle=[]; }
+  } else {
+    const packs = await Promise.all(dias.map(f=>traer("/boletos/"+f)));
+    packs.forEach(p=>{ if(p) Object.values(p).forEach(r=>S.detalle.push(r)); });
+  }
   await cargarTarjas();
   await campanasDet();
   llenarSelects(); pintarTabla(); cargando=false;
@@ -3298,7 +3306,8 @@ function pintarTabla(){
     pintarTabla();
   }));
 
-  $("#tbody").innerHTML = f.length ? f.map((r,i)=>{
+  const fp = f.length > DET_MAX ? f.slice(0, DET_MAX) : f;   // V19.25: tope de renglones en pantalla
+  $("#tbody").innerHTML = f.length ? fp.map((r,i)=>{
     const n = S.numInv ? f.length-i : i+1;
     const mineral = productoEsPlanta(r.producto, r.grupo);
     const al = (r.alertas||[]).length ? ` title="${esc((r.alertas||[]).join(', '))}"` : "";
@@ -3314,6 +3323,7 @@ function pintarTabla(){
   const totEx = (S.detalle||[]).filter(esExcl).length;
   $("#fExclN").textContent = totEx ? "("+totEx+")" : "";
   if(S.detCorte) $("#pieN").textContent += " · En pantalla hasta el "+fechaCorta(S.detCorte+"T12:00:00")+" (máx. 62 días); el CSV sí trae todo el rango";
+  if(f.length > DET_MAX) $("#pieN").textContent += " · En la tabla se ven las primeras "+DET_MAX.toLocaleString("es-MX")+" (según el orden elegido); el total y el CSV traen todas";
   $("#pieT").textContent = nTon(kgMin)+" t de mineral";
 }
 
