@@ -91,6 +91,17 @@ V5.0 - Una sola alerta cuando solo cambia un peso, y antiguedad
   ("en bascula, no en Excel" + "en Excel, no en bascula"). Cada alerta
   trae "abierta": desde cuando existe, para mostrar los dias que lleva.
 
+V5.4 - Campanas por tipo de material (30-dic-26)
+  Una procedencia puede llevar campanas separadas por tipo de material
+  (el "tipo" que pone el cuadre con el Excel: JAL, MINERAL METAL MOLINO...).
+  Basta con que en /campanas exista la llave "PROCEDENCIA · TIPO" (p. ej.
+  "RUBEN CERVANTES-TEMORIS · JAL"): los boletos de esa procedencia con ese
+  tipo cuentan en esa serie y llevan "camp_grupo" con la llave; el resumen
+  los suma en por_lote bajo esa llave. Si un boleto todavia no tiene tipo
+  (el Excel no lo trae aun) queda sin lote y, cuando el cuadre le pone tipo,
+  su dia se vuelve a procesar solo. Las procedencias sin esas llaves siguen
+  exactamente igual que en la V5.3.
+
 V5.3 - Reasignaciones autorizadas (29-dic-26)
   Lee /reasignaciones y, para cada una AUTORIZADA, cuenta el boleto en la
   procedencia destino (la del Excel de fletes): el boleto sube con grupo y
@@ -133,7 +144,7 @@ import urllib.error
 import urllib.parse
 from datetime import datetime, timedelta
 
-VERSION = "5.3"
+VERSION = "5.4"
 BASE = os.path.dirname(os.path.abspath(__file__))
 ARCHIVO_CONFIG = os.path.join(BASE, "config.json")
 ARCHIVO_STOP = os.path.join(BASE, "STOP")
@@ -1189,6 +1200,8 @@ TIPOS = {}                # V5.2: boleto (texto) -> {tipo, fecha}, lo calcula el
 EXCL_CAMPOS = ("motivo", "comentario", "por", "cuando", "fecha")
 ARCHIVO_REASIG = os.path.join(BASE, "reasig_vistas.json")   # V5.3
 REASIG = {}               # V5.3: boleto (int) -> {grupo, re, fecha} de las AUTORIZADAS
+ARCHIVO_TIPOS_LOTE = os.path.join(BASE, "tipos_lote_vistos.json")   # V5.4
+SEP_TIPO = " · "          # V5.4: llave de campana por tipo = "PROCEDENCIA · TIPO"
 
 
 def _fb_leer(ruta):
@@ -1439,10 +1452,72 @@ def _pertenece(lote, entrada, boleto):
     return bool(entrada) and entrada >= lote["desde"]
 
 
-def lote_de(grupo, entrada, boleto=None):
+def tipos_con_campana():
+    """V5.4: tipos de material que tienen serie propia en alguna procedencia."""
+    return {k.split(SEP_TIPO, 1)[1] for k in CAMPANAS if SEP_TIPO in k}
+
+
+def campana_clave(r):
+    """V5.4: llave de campana del boleto: "PROCEDENCIA · TIPO" si esa serie
+    existe y el boleto ya tiene tipo; si no, la de la procedencia."""
+    base = clave_fb(r.get("grupo"))
+    try:
+        t = (TIPOS.get(str(r.get("boleto"))) or {}).get("tipo")
+    except Exception:
+        t = None
+    if t:
+        k = clave_fb("%s%s%s" % (r.get("grupo") or "", SEP_TIPO, t))
+        if k in CAMPANAS:
+            return k
+    return base
+
+
+def tiene_series_tipo(grupo):
+    pre = clave_fb(grupo) + SEP_TIPO
+    return any(k.startswith(pre) for k in CAMPANAS)
+
+
+def tipos_cambiados():
+    """V5.4: {fecha: [boletos]} cuyo tipo cambio desde la ultima vez, solo de
+    los tipos que tienen serie propia. La primera vez solo toma la foto."""
+    import_tipos = tipos_con_campana()
+    if not import_tipos:
+        return {}, None
+    actual = {b: x.get("tipo") for b, x in (TIPOS or {}).items()
+              if isinstance(x, dict) and x.get("tipo") in import_tipos}
+    try:
+        with open(ARCHIVO_TIPOS_LOTE, "r", encoding="utf-8") as f:
+            previo = json.load(f).get("boletos") or {}
+    except Exception:
+        return {}, actual           # primera vez: sin recalculo masivo
+    cambios = {}
+    for b in set(actual) | set(previo):
+        if actual.get(b) == previo.get(b):
+            continue
+        f = str(((TIPOS.get(b) or {}).get("fecha")) or "")[:10]
+        if re.match(r"^\d{4}-\d{2}-\d{2}$", f):
+            cambios.setdefault(f, []).append(b)
+    return cambios, actual
+
+
+def guardar_tipos_lote(actual):
+    try:
+        tmp = ARCHIVO_TIPOS_LOTE + ".nuevo"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump({"boletos": actual, "guardado": datetime.now().isoformat(timespec="seconds")}, f)
+        os.replace(tmp, ARCHIVO_TIPOS_LOTE)
+    except Exception as e:
+        log("No se pudo guardar tipos_lote_vistos.json (%s)" % e, "WARN")
+
+
+def lote_de(grupo, entrada, boleto=None, clave=None):
     """A que lote pertenece este boleto. None si esa procedencia no lleva
-    campanas, o si el camion es anterior a la primera."""
-    gk = clave_fb(grupo)
+    campanas, o si el camion es anterior a la primera. V5.4: 'clave' manda
+    la serie (p. ej. "PROCEDENCIA · TIPO")."""
+    gk = clave or clave_fb(grupo)
+    if clave and clave != clave_fb(grupo) and boleto is not None and \
+            _entero(boleto) in EXCLUIDOS.get(clave_fb(grupo), ()):
+        return None
     filas = CAMPANAS.get(gk)
     if not filas:
         return None
@@ -1601,7 +1676,7 @@ def armar_resumen(fecha_k, registros):
         numero = r.get("lote")
         if numero is None:
             continue
-        grupo = clave_fb(r.get("grupo") or "SIN PROCEDENCIA")
+        grupo = r.get("camp_grupo") or clave_fb(r.get("grupo") or "SIN PROCEDENCIA")   # V5.4
         _acumular(por_lote.setdefault(grupo, {}), str(numero), r)
     for r in otros:
         _acumular(otros_grupo, r.get("grupo") or "SIN PROCEDENCIA", r)
@@ -2925,7 +3000,16 @@ def main():
     if reas_dias:
         log("Reasignaciones: cambio en %s. Se recalcula: %s." % (
             ", ".join(str(b) for v in reas_cambios.values() for b in v), ", ".join(reas_dias)))
-    excl_dias = sorted(set(excl_dias) | set(reas_dias))
+    tipos_cambios, tipos_foto = {}, None                          # V5.4
+    try:
+        tipos_cambios, tipos_foto = tipos_cambiados()
+    except Exception as e:
+        log("Campanas por tipo: no se pudo revisar (%s)." % e, "WARN")
+    tipo_dias = sorted(f for f in (tipos_cambios or {}) if f)
+    if tipo_dias:
+        log("Campanas por tipo: cambio el tipo de %d boleto(s). Se recalcula: %s." % (
+            sum(len(v) for v in tipos_cambios.values()), ", ".join(tipo_dias)))
+    excl_dias = sorted(set(excl_dias) | set(reas_dias) | set(tipo_dias))
     for f in excl_dias:
         if f not in normales and f not in {d.strftime("%Y-%m-%d") for d in dias}:
             dias.append(datetime.strptime(f, "%Y-%m-%d"))
@@ -2975,9 +3059,16 @@ def main():
             # lleva campanas queda en None y Firebase borra el campo,
             # asi que un cambio de campana se limpia solo al reprocesar.
             try:
-                r["lote"] = lote_de(r.get("grupo"), r.get("entrada"), r.get("boleto"))
+                ck = campana_clave(r)              # V5.4: serie por tipo si existe
+                if ck == clave_fb(r.get("grupo")) and tiene_series_tipo(r.get("grupo")) \
+                        and ck not in CAMPANAS:
+                    r["lote"] = None               # serie por tipo y aun sin tipo
+                else:
+                    r["lote"] = lote_de(r.get("grupo"), r.get("entrada"), r.get("boleto"), ck)
+                r["camp_grupo"] = ck if ck != clave_fb(r.get("grupo")) else None
             except Exception:
                 r["lote"] = None
+                r.pop("camp_grupo", None)
             r["excluido"] = excluido(r["boleto"])     # V4.7: None borra la marca
             try:                                   # V5.2: lo pone el cuadre
                 r["tipo"] = (TIPOS.get(str(r["boleto"])) or {}).get("tipo")
@@ -3088,6 +3179,12 @@ def main():
             vaciar_lote()
             if not RED_CAIDA[0]:
                 guardar_reasig_vistas()
+
+    if tipos_foto is not None and not CFG.get("modo_observacion"):   # V5.4
+        if not (excl_falla or RED_CAIDA[0]):
+            vaciar_lote()
+            if not RED_CAIDA[0]:
+                guardar_tipos_lote(tipos_foto)
 
     if recalculo:
         marcar_orden(recalculo)

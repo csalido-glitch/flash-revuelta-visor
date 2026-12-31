@@ -1119,7 +1119,7 @@ table.fo-t tr.abierto td{background:var(--plane)}
   <p class="pie">
     Minera Río Tinto · el dato viene directo de la báscula, sin captura manual, salvo los viajes marcados <b>Excel</b> (2025, Revuelta caído).<br>
     <span id="pieSalud">—</span>
-    <span class="sello">Báscula Cieneguita · Urique, Chihuahua (V19.23 · 11-dic-2026)</span>
+    <span class="sello">Báscula Cieneguita · Urique, Chihuahua (V19.24 · 30-dic-2026)</span>
   </p>
 </div>
 
@@ -1219,6 +1219,8 @@ const fechaCorta2 = d => d.getDate()+"-"+MES3[d.getMonth()]+"-"+String(d.getFull
 const llaveCorreo = e => String(e||"").trim().toLowerCase().replace(/\./g, ",");
 /* Firebase no acepta . # $ [ ] / en una llave. El agente usa la misma regla. */
 const claveFb = t => String(t||"SIN PROCEDENCIA").replace(/[.#$\[\]\/]/g, "_");
+/* V19.24: llave de campaña del boleto. Con agente 5.4 una procedencia puede llevar series por tipo de material ("PROCEDENCIA · TIPO"); el agente la deja en camp_grupo. */
+const campKey = r => (r && r.camp_grupo) || claveFb(r && r.grupo);
 
 function sesionGuardar(){ try{ localStorage.setItem(LS_SESION, JSON.stringify({refresh:AUTH.refresh, email:AUTH.email})); }catch(e){} }
 function sesionLeer(){ try{ return JSON.parse(localStorage.getItem(LS_SESION)||"null"); }catch(e){ return null; } }
@@ -1652,7 +1654,7 @@ async function boletosPlanta(gk, desde){
     Object.keys(pack||{}).forEach(dia=>Object.values(pack[dia]||{}).forEach(r=>{
       if(!r) return; const b=Number(r.boleto);
       if(!Number.isInteger(b) || vistos.has(b) || ex.has(b) || esExcl(r)) return;
-      if(claveFb(r.grupo)!==gk || !productoEsPlanta(r.producto, r.grupo)) return;
+      if(campKey(r)!==gk || !productoEsPlanta(r.producto, r.grupo)) return;
       vistos.add(b); regs.push(Object.assign({__b:b, __f:String(r.entrada||dia).slice(0,10)}, r));
     }));
     c=new Date(h); c.setDate(c.getDate()+1);
@@ -2096,7 +2098,7 @@ async function cdTraer(llave){
       const pack = await traer("/boletos", "orderBy="+encodeURIComponent('"$key"')+"&startAt="+encodeURIComponent('"'+isoDe(c)+'"')+"&endAt="+encodeURIComponent('"'+isoDe(h)+'"'));
       if(pack===null) throw new Error("no se pudo leer");
       Object.values(pack||{}).forEach(dia=>Object.values(dia||{}).forEach(r=>{
-        if(r && !vistos.has(r.boleto) && claveFb(r.grupo)===gk && Number(r.lote)===Number(n) && productoEsPlanta(r.producto, r.grupo)){
+        if(r && !vistos.has(r.boleto) && campKey(r)===gk && Number(r.lote)===Number(n) && productoEsPlanta(r.producto, r.grupo)){
           vistos.add(r.boleto); out.push(r); } }));
       c=new Date(h); c.setDate(c.getDate()+1);
     }
@@ -3176,7 +3178,7 @@ function llenarCampanas(){
   Object.entries(CAMP_DET||{}).forEach(([gk,c])=>{
     if(!c || typeof c!=="object" || gk.startsWith("_")) return;
     const nom=c.procedencia||gk;
-    if(p && ![...PSEL].some(x=>claveFb(x)===gk) && !S.detalle.some(r=>procSelCoincide(r) && claveFb(r.grupo)===gk)) return;
+    if(p && ![...PSEL].some(x=>claveFb(x)===gk) && !S.detalle.some(r=>procSelCoincide(r) && campKey(r)===gk)) return;
     lotesDe(c).forEach(l=>ops.push({v:gk+"|"+l.numero, t:(p===1?"":nom+" · ")+"Campaña "+l.numero, gk, n:l.numero}));
   });
   ops.sort((x,y)=> x.gk===y.gk ? y.n-x.n : x.gk.localeCompare(y.gk));
@@ -3214,7 +3216,7 @@ function filtradas(lista){
   return (lista||S.detalle).filter(r=>{
     if(!verExcl && esExcl(r)) return false;
     if(cp==="-" && r.lote!=null) return false;
-    if(cgk && (claveFb(r.grupo)!==cgk || Number(r.lote)!==Number(cn))) return false;
+    if(cgk && (campKey(r)!==cgk || Number(r.lote)!==Number(cn))) return false;
     if(!procSelCoincide(r)) return false;
     if(pr && r.producto!==pr) return false;
     if(cl && r.clase!==cl) return false;

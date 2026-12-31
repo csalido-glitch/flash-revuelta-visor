@@ -1,5 +1,5 @@
 {
-  "_nota": "V5.3 (29-dic-26): reasignaciones autorizadas cuentan el boleto en la procedencia destino (resumen, campanas y cuadre); se recalculan solos los dias que cambian. Revuelta no se toca. Configuracion igual que V19.22: Arturo Quezada (MINERAL ARTURO QUEZADA = SAN LORENZO ING AQ) y VINATITA se comparan juntas; V5.2 tipo de material por Excel; V5.1 concentrados fuera del cuadre.",
+  "_nota": "V5.4 (30-dic-26): campanas por tipo de material (llave 'PROCEDENCIA · TIPO', p. ej. RUBEN CERVANTES-TEMORIS · JAL); sin esas llaves todo igual que V5.3. V5.3: reasignaciones autorizadas. Configuracion igual que V19.22.",
   "id": "recarga-pesada-nov25",
   "carga_desde": "2025-11-01",
   "config": {
@@ -27,7 +27,7 @@
     "sha256": "42e68f5149ec0128623d351ff75720cb43e6c37ecab99dbbea9ef52a8785a585"
   },
   "actualizar": {
-    "sha256": "bd5d654b6e9a85e467d56be8cd5a41dee9790a64df3b2f3e4eca7ecfc2e45f60",
+    "sha256": "6a0a6727f45121d36a119d704918797f09863ba7ee51f232e8d14b3bace7fb93",
     "url": "https://raw.githubusercontent.com/csalido-glitch/flash-revuelta-visor/main/flash_agente_nuevo.py"
   }
 }
